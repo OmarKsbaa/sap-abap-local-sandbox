@@ -1,0 +1,11 @@
+{
+  "name": "SAP ABAP Local Sandbox IDE",
+  "short_name": "ABAP Sandbox",
+  "description": "100% Offline SAP ABAP Local Sandbox IDE (SE38, SE80, SE24, SE16N, SFP, /h Debugger)",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "background_color": "#f5f6f7",
+  "theme_color": "#354a5f"
+}

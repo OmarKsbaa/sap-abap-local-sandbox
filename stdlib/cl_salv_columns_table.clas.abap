@@ -1,0 +1,7 @@
+CLASS cl_salv_columns_table DEFINITION PUBLIC INHERITING FROM cl_salv_columns CREATE PUBLIC.
+  PUBLIC SECTION.
+ENDCLASS.
+
+CLASS cl_salv_columns_table IMPLEMENTATION.
+ENDCLASS.
+

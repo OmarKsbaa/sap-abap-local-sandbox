@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="quartz-light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAP ABAP Local Sandbox IDE — SE38 / SE80 / SE24 / SE16N</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles_phase2.css" />
+  <link rel="stylesheet" href="/styles_se24_sfp.css" />
+</head>
+<body>
+  <div id="app" class="ide-shell">
+    <!-- ==================== TOP SAP COMMAND & TOOLBAR ==================== -->
+    <header class="sap-topbar" role="banner">
+      <div class="topbar-brand">
+        <span class="sap-logo-badge" title="Offline SAP ABAP Local Sandbox">
+          <svg width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true">
+            <polygon points="0,0 22,0 14,16 0,16" fill="currentColor" opacity="0.95"/>
+            <text x="1.5" y="11.5" font-size="8" font-weight="800" font-family="Segoe UI, Arial, sans-serif" fill="var(--brand-text)">SAP</text>
+          </svg>
+        </span>
+        <span class="brand-title">ABAP Sandbox</span>
+        <span class="brand-tcode" id="active-tcode">SE38</span>
+      </div>
+
+      <div class="topbar-tcode-box" title="SAP Command Field: /h, /nSE24, /oSE16N, /oSFP, /oFSD, EKKO">
+        <input type="text" id="tcode-input" placeholder="/h · /nSE24 · /oSE16N · SFP" aria-label="Transaction code input" autocomplete="off" />
+      </div>
+
+      <div class="topbar-actions" role="toolbar" aria-label="ABAP Actions">
+        <button class="tb-btn tb-btn-primary" id="btn-run" title="Execute / Test (F8)">
+          <svg viewBox="0 0 16 16" class="ico"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+          <span>Execute</span><kbd>F8</kbd>
+        </button>
+        <button class="tb-btn tb-btn-debug" id="btn-debug" title="Debug Program (Ctrl+F8) or /h">
+          <svg viewBox="0 0 16 16" class="ico"><path d="M8 2a2 2 0 00-2 2v.4A3.5 3.5 0 004.5 7H3v1.3h1.3v1.4H3V11h1.5a3.5 3.5 0 007 0H13V9.7h-1.3V8.3H13V7h-1.5A3.5 3.5 0 0010 4.4V4a2 2 0 00-2-2zm-1 2a1 1 0 112 0v.1H7V4zm1 2.2A2.2 2.2 0 0110.2 8.4V10a2.2 2.2 0 11-4.4 0V8.4A2.2 2.2 0 018 6.2z" fill="currentColor"/></svg>
+          <span>Debug</span><kbd>⌃F8</kbd>
+        </button>
+        <button class="tb-btn" id="btn-check" title="Syntax &amp; Type Check (Ctrl+F2)">
+          <svg viewBox="0 0 16 16" class="ico"><path d="M6.5 11.2L3.3 8l-1.1 1.1 4.3 4.3 7.8-7.8-1.1-1.1z" fill="currentColor"/></svg>
+          <span>Check</span><kbd>⌃F2</kbd>
+        </button>
+        <button class="tb-btn tb-btn-activate" id="btn-activate" title="Activate: Save + Syntax &amp; Type Check (Ctrl+F3)">
+          <svg viewBox="0 0 16 16" class="ico"><path d="M9.4 1.5L3.6 9h4.1l-1 5.5 5.7-7.8H8.3l1.1-5.2z" fill="currentColor"/></svg>
+          <span>Activate</span><kbd>⌃F3</kbd>
+        </button>
+        <button class="tb-btn" id="btn-format" title="Pretty Printer (Shift+F1)">
+          <svg viewBox="0 0 16 16" class="ico"><path d="M2 3h12v1.5H2zm2 3.5h10V8H4zm-2 3.5h12v1.5H2zm4 3.5h8V15H6z" fill="currentColor"/></svg>
+          <span>Format</span><kbd>⇧F1</kbd>
+        </button>
+        <button class="tb-btn" id="btn-unit" title="Run ABAP Unit Tests (Ctrl+Shift+U)">
+          <svg viewBox="0 0 16 16" class="ico"><path d="M6 2h4v1H9v3.2l3.8 6.3A1.5 1.5 0 0111.5 15h-7a1.5 1.5 0 01-1.3-2.5L7 6.2V3H6V2zm1.8 5.2L4.9 12h6.2L8.2 7.2V3h-.4v4.2z" fill="currentColor"/></svg>
+          <span>Unit</span><kbd>⌃⇧U</kbd>
+        </button>
+        <button class="tb-btn" id="btn-save" title="Save File (Ctrl+S)">
+          <svg viewBox="0 0 16 16" class="ico"><path d="M2 2h9.5L14 4.5V14H2V2zm2 1.5V7h7V3.5H4zm0 5.5v3.5h8V9H4zm5-4.5h1.5V6H9V4.5z" fill="currentColor"/></svg>
+          <span>Save</span><kbd>Ctrl+S</kbd>
+        </button>
+      </div>
+
+      <div class="topbar-right">
+        <!-- SY-UNAME quick switcher -->
+        <div class="sy-uname-wrap" title="Simulated SAP User (SY-UNAME)">
+          <span class="mini-label">SY-UNAME</span>
+          <select id="sy-uname-select" aria-label="SY-UNAME selector">
+            <option value="OMAR">OMAR</option>
+            <option value="ISLAM">ISLAM</option>
+            <option value="DEVELOPER">DEVELOPER</option>
+            <option value="CUSTOM">Custom…</option>
+          </select>
+          <input type="text" id="sy-uname-custom" class="hidden" maxlength="12" placeholder="USER" aria-label="Custom SY-UNAME" />
+        </div>
+
+        <!-- 4-Hour Exam Countdown Timer -->
+        <div class="exam-timer" id="exam-timer" title="4-Hour Exam Countdown Timer">
+          <span class="timer-dot" id="timer-dot"></span>
+          <span class="timer-display" id="timer-display">04:00:00</span>
+          <button class="timer-btn" id="timer-toggle" title="Start / Pause Timer">▶</button>
+          <button class="timer-btn" id="timer-reset" title="Reset to 4:00:00">↺</button>
+        </div>
+
+        <!-- 4 Instant Themes -->
+        <div class="theme-wrap" title="Switch IDE &amp; Editor Theme">
+          <select id="theme-select" aria-label="Theme selector">
+            <option value="quartz-light">SAP Quartz Light</option>
+            <option value="horizon-dark">SAP Horizon Dark</option>
+            <option value="vscode-dark">VS Code Dark+</option>
+            <option value="blue-crystal">SAP Blue Crystal</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <div class="ide-body">
+      <!-- LEFT SE80 OBJECT NAVIGATOR -->
+      <aside class="se80-sidebar" id="se80-sidebar">
+        <div class="sidebar-nav-tabs" role="tablist">
+          <button class="snav-tab active" data-side="explorer" title="SE80 Repository Browser">
+            <svg viewBox="0 0 16 16" class="ico-sm"><path d="M1.5 3h5l1.5 1.5H14.5v9h-13z" fill="currentColor"/></svg>
+            <span>SE80</span>
+          </button>
+          <button class="snav-tab" data-side="ddic" title="SE11 / SE16N Dictionary &amp; Data Browser">
+            <svg viewBox="0 0 16 16" class="ico-sm"><path d="M8 2C4.7 2 2 3 2 4.3v7.4C2 13 4.7 14 8 14s6-1 6-2.3V4.3C14 3 11.3 2 8 2zm0 1.4c2.6 0 4.6.7 4.6.9S10.6 5.2 8 5.2 3.4 4.5 3.4 4.3 5.4 3.4 8 3.4zm0 9.2c-2.6 0-4.6-.7-4.6-.9V9.8c1.1.5 2.8.8 4.6.8s3.5-.3 4.6-.8v1.9c0 .2-2 .9-4.6.9zm0-3.4c-2.6 0-4.6-.7-4.6-.9V6.4c1.1.5 2.8.8 4.6.8s3.5-.3 4.6-.8v1.9c0 .2-2 .9-4.6.9z" fill="currentColor"/></svg>
+            <span>SE16N</span>
+          </button>
+          <button class="snav-tab" data-side="fsds" title="FSD Exam Briefs &amp; Checklists">
+            <svg viewBox="0 0 16 16" class="ico-sm"><path d="M3 1.5h7l3 3v10H3v-13zm6.5 1.2V5H12L9.5 2.7zM5 7v1.2h6V7H5zm0 2.5v1.2h6V9.5H5zm0 2.5v1.2h4V12H5z" fill="currentColor"/></svg>
+            <span>FSDs</span>
+          </button>
+          <button class="snav-tab" data-side="sfp" title="SFP Adobe Form Designer">
+            <svg viewBox="0 0 16 16" class="ico-sm"><path d="M2.5 2h11v12h-11V2zm1.5 1.5v9h8v-9H4zm1.5 2h5v1.2h-5V5.5zm0 2.5h5v1.2h-5V8zm0 2.5h3v1.2h-3v-1.2z" fill="currentColor"/></svg>
+            <span>SFP</span>
+          </button>
+        </div>
+
+        <!-- Panel 1: SE80 Repository -->
+        <div class="sidebar-panel active" id="side-panel-explorer">
+          <div class="sidebar-search">
+            <input type="text" id="tree-filter" placeholder="Filter objects…" aria-label="Filter repository objects" />
+          </div>
+
+          <div class="tree-section" data-section="programs">
+            <div class="tree-section-header">
+              <span class="tree-chevron">▾</span>
+              <span class="tree-title">Programs (SE38)</span>
+              <span class="tree-count" id="count-programs">0</span>
+              <button class="tree-action-btn" id="btn-new-program" title="Create New Program (SE38)">+</button>
+            </div>
+            <ul class="tree-list" id="list-programs"></ul>
+          </div>
+
+          <div class="tree-section" data-section="globals">
+            <div class="tree-section-header">
+              <span class="tree-chevron">▾</span>
+              <span class="tree-title">Global Classes (SE24)</span>
+              <span class="tree-count" id="count-globals">0</span>
+              <button class="tree-action-btn" id="btn-new-global" title="Create New Global Class / Interface (SE24)">+</button>
+            </div>
+            <ul class="tree-list" id="list-globals"></ul>
+          </div>
+
+          <div class="tree-section" data-section="shortcuts">
+            <div class="tree-section-header collapsed">
+              <span class="tree-chevron">▸</span>
+              <span class="tree-title">Exam Shortcuts</span>
+            </div>
+            <div class="shortcuts-list hidden">
+              <div><kbd>F8</kbd> Execute / Selection Screen</div>
+              <div><kbd>Ctrl+F2</kbd> Syntax &amp; Type Check</div>
+              <div><kbd>Ctrl+F3</kbd> Activate (Save + Check)</div>
+              <div><kbd>Shift+F1</kbd> Pretty Printer</div>
+              <div><kbd>Ctrl+S</kbd> Save Active File</div>
+              <div><kbd>Ctrl+Shift+U</kbd> Run ABAP Unit</div>
+              <div><kbd>F3</kbd> ALV Back / Close Popup</div>
+              <div><kbd>Ctrl+Space</kbd> Context Auto-Complete</div>
+              <div><kbd>Ctrl+Y</kbd> SAP Block Select (Tables/UI)</div>
+              <div><kbd>Alt+Drag</kbd> Editor Column Select</div>
+              <div><kbd>Alt+V</kbd> Paste Vertically as Column</div>
+              <div><kbd>Ctrl+,</kbd> / <kbd>Ctrl+.</kbd> Comment / Uncomment (<code>*</code>)</div>
+              <div><kbd>Ctrl+/</kbd> Toggle Inline Comment (<code>"</code>)</div>
+              <div><kbd>Ctrl+D</kbd> Duplicate Line / Block (SE38)</div>
+              <div><kbd>Ctrl+Shift+L</kbd> Delete Line(s) (SE38)</div>
+              <div><kbd>Ctrl+U</kbd> / <kbd>Ctrl+L</kbd> UPPER / lower Case</div>
+              <div><kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> Indent / Unindent Block</div>
+              <div><kbd>Ctrl+Shift+←/→</kbd> Select Word Left / Right</div>
+              <div><kbd>Alt+↑/↓</kbd> Move Line(s) Up / Down</div>
+              <div><kbd>Ctrl+M</kbd> Jump to Matching Block (IF↔ENDIF)</div>
+              <div><kbd>Ctrl+G</kbd> Go to Line Number</div>
+              <div><kbd>Ctrl+Shift+D</kbd> Select Next Match (Multi-Cursor)</div>
+              <div><kbd>Ctrl+F6</kbd> Insert SAP Pattern (FM/OOP)</div>
+              <div><kbd>/n</kbd> / <kbd>/o</kbd> Switch / Open New Window</div>
+              <div><kbd>Dbl-Click</kbd> Table → SE16N / Class → SE24</div>
+              <div><kbd>Ctrl+B</kbd> Toggle Left Sidebar (Split Screen)</div>
+              <div><kbd>Ctrl+J</kbd> Collapse / Expand Bottom Output</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: DDIC / SE16N Table List -->
+        <div class="sidebar-panel" id="side-panel-ddic">
+          <div class="ddic-sidebar-actions">
+            <button class="sap-small-btn primary" id="btn-create-ztable">+ New Z-Table</button>
+            <button class="sap-small-btn" id="btn-refresh-tables" title="Reload DDIC tables">↻</button>
+          </div>
+          <div class="sidebar-search">
+            <input type="text" id="ddic-filter" placeholder="Filter tables…" aria-label="Filter DDIC tables" />
+          </div>
+          <ul class="tree-list" id="list-ddic-tables"></ul>
+          <div class="ddic-reset-bar">
+            <button class="sap-small-btn danger-outline" id="btn-reset-ztables" title="Clear &amp; reset custom Z-table rows">Reset Z-Tables</button>
+            <button class="sap-small-btn danger-outline" id="btn-reset-all-db" title="Reset ALL SAP tables to initial FSD seed">Reset All DB</button>
+          </div>
+        </div>
+
+        <!-- Panel 3: FSD Briefs -->
+        <div class="sidebar-panel" id="side-panel-fsds">
+          <div class="sidebar-section-note">Select an FSD specification to view requirements &amp; exact test-case totals.</div>
+          <ul class="tree-list" id="list-fsds"></ul>
+        </div>
+
+        <!-- Panel 4: SFP Adobe Form Designer -->
+        <div class="sidebar-panel" id="side-panel-sfp">
+          <div class="sfp-sidebar-actions">
+            <button class="sap-small-btn primary" id="btn-new-sfp-form">+ New Form</button>
+            <button class="sap-small-btn" id="btn-refresh-sfp-forms" title="Reload SFP Forms">↻</button>
+          </div>
+          <div class="sidebar-section-note">Design custom Adobe Forms bound to live <code>FP_JOB_OPEN</code> / <code>FP_JOB_CLOSE</code> ABAP calls.</div>
+          <ul class="tree-list" id="list-sfp-forms"></ul>
+        </div>
+      </aside>
+
+      <!-- Vertical splitter between Sidebar & Center -->
+      <div class="splitter-v" id="sidebar-splitter" title="Drag to resize sidebar"></div>
+
+      <!-- CENTER + OUTPUT AREA -->
+      <main class="main-workspace" id="main-workspace">
+        <!-- EDITOR ZONE (or SE16N / FSD reader overlay tabs) -->
+        <section class="editor-pane" id="editor-pane">
+          <div class="editor-tabs-bar" id="editor-tabs" role="tablist"></div>
+          <div class="editor-breadcrumb" id="editor-breadcrumb">
+            <button class="inline-mini-btn sidebar-toggle-btn" id="btn-toggle-sidebar" title="Hide / Show Left Sidebar (Ctrl+B)" aria-label="Toggle Left Sidebar">◧</button>
+            <span id="crumb-object">No object open</span>
+            <span class="crumb-sep">·</span>
+            <span id="crumb-status" class="crumb-pill">Ready</span>
+            <span class="crumb-right">
+              <button class="inline-mini-btn inline-pattern-btn" id="btn-pattern" title="Insert SAP Statement Pattern — FM / ABAP Objects / ALV (Ctrl+F6)">⚡ Pattern <kbd>⌃F6</kbd></button>
+              <button class="inline-mini-btn" id="btn-new-window" title="Open New Sandbox Window (/o)">⧉ /o</button>
+            </span>
+          </div>
+          <div class="editor-container-wrap">
+            <div id="monaco-editor"></div>
+            <div id="ddic-main-view" class="overlay-view hidden"></div>
+            <div id="fsd-main-view" class="overlay-view hidden"></div>
+            <div id="se24-main-view" class="overlay-view hidden"></div>
+            <div id="sfp-main-view" class="overlay-view hidden"></div>
+          </div>
+        </section>
+
+        <!-- Horizontal splitter between Editor & Output Pane -->
+        <div class="splitter-h" id="output-splitter" title="Drag to resize output pane"></div>
+
+        <!-- BOTTOM SAP OUTPUT PANE -->
+        <section class="output-pane" id="output-pane">
+          <div class="output-tabs-bar" role="tablist">
+            <button class="out-tab active" data-out="problems">
+              <span>Problems</span>
+              <span class="badge badge-neutral" id="badge-problems">0</span>
+            </button>
+            <button class="out-tab" data-out="selscreen">
+              <span>Selection Screen</span>
+              <span class="badge badge-dot hidden" id="badge-selscreen"></span>
+            </button>
+            <button class="out-tab" data-out="alv">
+              <span>ALV Grid</span>
+              <span class="badge badge-info" id="badge-alv">0</span>
+            </button>
+            <button class="out-tab" data-out="console">
+              <span>Console</span>
+              <span class="badge badge-neutral" id="badge-console">0</span>
+            </button>
+            <button class="out-tab" data-out="form">
+              <span>Adobe Form</span>
+              <span class="badge badge-neutral" id="badge-form">0</span>
+            </button>
+            <button class="out-tab" data-out="unit">
+              <span>ABAP Unit</span>
+              <span class="badge badge-neutral" id="badge-unit">—</span>
+            </button>
+            <button class="out-tab" data-out="diag">
+              <span>ST22 Dump &amp; ST05 Trace</span>
+              <span class="badge badge-danger hidden" id="badge-dump">DUMP</span>
+              <span class="badge badge-warn hidden" id="badge-sql">0</span>
+            </button>
+            <button class="out-tab" data-out="debugger">
+              <span>Debugger</span>
+              <span class="badge badge-warn hidden" id="badge-debug">PAUSED</span>
+            </button>
+            <div class="output-tabs-right">
+              <span class="exec-timing" id="exec-timing"></span>
+              <button class="inline-mini-btn" id="btn-clear-output" title="Clear output panels">Clear</button>
+              <button class="inline-mini-btn panel-ctrl-btn" id="btn-maximize-output" title="Maximize / Restore Output Pane" aria-label="Maximize Output Pane">⤢</button>
+              <button class="inline-mini-btn panel-ctrl-btn" id="btn-toggle-output" title="Collapse / Expand Output Pane (Ctrl+J)" aria-label="Toggle Output Pane">▾</button>
+            </div>
+          </div>
+
+          <div class="output-panels">
+            <!-- Problems -->
+            <div class="out-panel active" id="out-panel-problems">
+              <div class="panel-empty" id="problems-empty">No syntax or type issues. Press <kbd>Ctrl+F2</kbd> to run ABAP check.</div>
+              <table class="data-table problems-table hidden" id="problems-table">
+                <thead>
+                  <tr>
+                    <th style="width:76px">Severity</th>
+                    <th style="width:68px">Line:Col</th>
+                    <th style="width:160px">Rule Key</th>
+                    <th>Message</th>
+                  </tr>
+                </thead>
+                <tbody id="problems-tbody"></tbody>
+              </table>
+            </div>
+
+            <!-- Selection Screen -->
+            <div class="out-panel" id="out-panel-selscreen">
+              <div id="selscreen-root" class="selscreen-container">
+                <div class="panel-empty">Press <kbd>F8</kbd> (Execute) to load this program's Selection Screen.</div>
+              </div>
+            </div>
+
+            <!-- ALV Grid -->
+            <div class="out-panel" id="out-panel-alv">
+              <div id="alv-root" class="alv-workspace">
+                <div class="panel-empty">No ALV output yet. Execute a report using <code>CL_SALV_TABLE</code>, <code>CL_GUI_ALV_GRID</code>, or <code>REUSE_ALV_GRID_DISPLAY</code>.</div>
+              </div>
+            </div>
+
+            <!-- Console -->
+            <div class="out-panel" id="out-panel-console">
+              <div id="console-root" class="console-container">
+                <div class="panel-empty">No console output. <code>WRITE</code> and <code>CL_DEMO_OUTPUT</code> output appears here.</div>
+              </div>
+            </div>
+
+            <!-- Adobe Form -->
+            <div class="out-panel" id="out-panel-form">
+              <div id="form-root" class="form-preview-workspace">
+                <div class="panel-empty">No Adobe Form vouchers generated. Run <code>ZIST_OOP_FI_SOLUTION</code> with <code>P_FORM = 'X'</code>.</div>
+              </div>
+            </div>
+
+            <!-- ABAP Unit -->
+            <div class="out-panel" id="out-panel-unit">
+              <div id="unit-root" class="unit-container">
+                <div class="panel-empty">Press <kbd>Ctrl+Shift+U</kbd> to run <code>FOR TESTING</code> ABAP Unit tests.</div>
+              </div>
+            </div>
+
+            <!-- ST22 Dump & ST05 SQL Trace -->
+            <div class="out-panel" id="out-panel-diag">
+              <div id="diag-root" class="diag-container">
+                <div class="diag-section" id="st22-section">
+                  <div class="diag-header">
+                    <span class="diag-title">ST22 — ABAP Runtime Short Dump</span>
+                  </div>
+                  <div id="st22-body" class="panel-empty-sm">No runtime dumps.</div>
+                </div>
+                <div class="diag-section" id="st05-section">
+                  <div class="diag-header">
+                    <span class="diag-title">ST05 — Open SQL Trace</span>
+                    <span class="diag-meta" id="st05-summary">0 queries</span>
+                  </div>
+                  <div id="st05-body" class="panel-empty-sm">No SQL queries traced in last run.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Debugger (Phase 2) -->
+            <div class="out-panel" id="out-panel-debugger">
+              <div id="debugger-root" class="debugger-workspace">
+                <div class="panel-empty">Click the left gutter to toggle a red Breakpoint, type <code>/h</code> in the T-code box, or press <kbd>Ctrl+F8</kbd> to start the ABAP Debugger.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ==================== BOTTOM SAP STATUS BAR ==================== -->
+    <footer class="sap-statusbar" role="status" aria-live="polite">
+      <div class="status-msg" id="status-msg">
+        <span class="status-icon info" id="status-icon">i</span>
+        <span id="status-text">Ready — Offline SAP ABAP Local Sandbox (100% Local)</span>
+      </div>
+      <div class="status-right">
+        <span class="status-chip status-chip-ctrly hidden" id="status-ctrly" title="SAP Ctrl+Y Block Selection Mode Active">CTRL+Y BLOCK</span>
+        <span class="status-chip status-chip-col hidden" id="status-colmode" title="SAP Alt Column Selection Mode">ALT COL</span>
+        <span class="status-chip" id="status-client">MANDT: 100</span>
+        <span class="status-chip" id="status-langu">LANGU: E</span>
+        <span class="status-chip" id="status-user">USER: OMAR</span>
+        <span class="status-chip" id="status-cursor">Ln 1, Col 1</span>
+        <span class="status-chip" id="status-offline">OFFLINE</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== MODAL ALV POPUP OVERLAY ==================== -->
+  <div id="alv-popup-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="alv-popup-dialog">
+      <div class="alv-popup-titlebar">
+        <span id="alv-popup-title">Popup ALV</span>
+        <button class="modal-close-btn" id="alv-popup-close" title="Close Popup (F3)">✕</button>
+      </div>
+      <div id="alv-popup-body" class="alv-popup-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== GENERIC MODAL (New File / Z-Table) ==================== -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="generic-modal" id="generic-modal">
+      <div class="generic-modal-header">
+        <span id="modal-title">Dialog</span>
+        <button class="modal-close-btn" id="modal-close" title="Close">✕</button>
+      </div>
+      <div class="generic-modal-body" id="modal-body"></div>
+      <div class="generic-modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="toast-container" aria-live="assertive"></div>
+
+  <!-- ==================== 100% OFFLINE LOCAL SCRIPTS ==================== -->
+  <script src="/sap_completion.js"></script>
+  <script src="/abap_monaco.js"></script>
+  <script src="/alv_grid.js"></script>
+  <script src="/selscreen.js"></script>
+  <script src="/form_preview.js"></script>
+  <script src="/ddic_browser.js"></script>
+  <script src="/debugger_ui.js"></script>
+  <script src="/sap_shortcuts.js"></script>
+  <script src="/pattern_modal.js"></script>
+  <script src="/se24_ui.js"></script>
+  <script src="/sfp_designer.js"></script>
+  <script src="/app.js"></script>
+  <script src="/monaco/vs/loader.js"></script>
+</body>
+</html>

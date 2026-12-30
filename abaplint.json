@@ -1,0 +1,40 @@
+{
+  "global": {
+    "files": "/{workspace,ddic,stdlib}/**/*.*",
+    "skipGeneratedGatewayClasses": true,
+    "skipGeneratedPersistentClasses": true,
+    "skipGeneratedFunctionGroups": true
+  },
+  "syntax": {
+    "version": "v754",
+    "errorNamespace": "^(Z|Y|LCL_|TY_|LIF_|LCX_|LTCL_)",
+    "globalConstants": [],
+    "globalMacros": []
+  },
+  "rules": {
+    "parser_error": true,
+    "parser_missing_space": true,
+    "check_syntax": true,
+    "unknown_types": true,
+    "check_ddic": true,
+    "implement_methods": true,
+    "method_implemented_twice": true,
+    "check_abstract": true,
+    "superclass_final": true,
+    "super_constructor_without_superclass": true,
+    "method_parameter_names": true,
+    "uncaught_exception": true,
+    "xml_consistency": true,
+    "unreachable_code": {
+      "severity": "Warning"
+    },
+    "unused_variables": {
+      "severity": "Warning",
+      "skipNames": []
+    },
+    "unused_types": {
+      "severity": "Warning",
+      "skipNames": []
+    }
+  }
+}

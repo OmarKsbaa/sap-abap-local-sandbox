@@ -1,0 +1,3 @@
+FUNCTION fp_job_close.
+  RETURN.
+ENDFUNCTION.

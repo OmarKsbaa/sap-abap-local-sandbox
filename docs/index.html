@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAP ABAP Local Sandbox IDE — Visual Guide &amp; Download</title>
+  <meta name="description" content="Offline SAP ABAP Local Sandbox IDE for hands-on ABAP OOP, ALV, Live Debugger, SE24, SE16N, Adobe Forms, and ABAP Unit practice. Complete visual handbook with annotated screenshots." />
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --border: #e2e8f0;
+      --sap-blue: #0070f2;
+      --sap-blue-dark: #0057c2;
+      --sap-navy: #0b2545;
+      --green: #059669;
+      --amber: #d97706;
+      --red: #e11d48;
+      --purple: #7c3aed;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --font-ui: "Segoe UI", system-ui, -apple-system, Tahoma, Arial, sans-serif;
+      --font-mono: "Cascadia Code", Consolas, "Courier New", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      line-height: 1.65;
+    }
+
+    /* Bilingual toggle visibility */
+    html[lang="en"] .ar { display: none !important; }
+    html[lang="ar"] .en { display: none !important; }
+    html[lang="ar"] body { font-family: "Segoe UI", Tahoma, "Arabic Typesetting", Arial, sans-serif; }
+
+    /* Top Nav */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 37, 69, 0.96);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .topnav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 16px;
+      color: #fff;
+      text-decoration: none;
+    }
+    .sap-pill {
+      background: linear-gradient(135deg, #008fd3, #0057c2);
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      font-weight: 900;
+    }
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      margin-inline-start: auto;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .lang-btn {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      transition: background 0.15s;
+    }
+    .lang-btn:hover { background: rgba(255,255,255,0.24); }
+    .nav-dl {
+      background: var(--green);
+      color: #fff !important;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+    .nav-dl:hover { background: #047857; }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at 20% 20%, #15437c 0%, #0b2545 55%, #07172d 100%);
+      color: #f8fafc;
+      padding: 56px 20px 52px;
+      border-bottom: 4px solid var(--sap-blue);
+    }
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 112, 242, 0.22);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      color: #bfdbfe;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 4.2vw, 44px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+    .hero p.lead {
+      font-size: 17px;
+      color: #cbd5e1;
+      max-width: 820px;
+      margin: 0 0 24px;
+    }
+    .disclaimer-box {
+      background: rgba(217, 119, 6, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      border-inline-start: 4px solid #fbbf24;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 0 0 26px;
+      color: #fef3c7;
+      font-size: 14.5px;
+      max-width: 880px;
+    }
+    .disclaimer-box strong { color: #fde68a; }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      transition: transform 0.12s, background 0.15s, box-shadow 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--green);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.35);
+    }
+    .btn-primary:hover { background: #047857; }
+    .btn-sap {
+      background: var(--sap-blue);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(0, 112, 242, 0.32);
+    }
+    .btn-sap:hover { background: var(--sap-blue-dark); }
+    .btn-ghost {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.18); }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 30px;
+    }
+    .stat-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .stat-card .k { font-size: 20px; font-weight: 800; color: #60a5fa; }
+    .stat-card .v { font-size: 12.5px; color: #cbd5e1; margin-top: 2px; }
+
+    /* Main Container */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    .section-head {
+      margin: 44px 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+    }
+    .section-head:first-child { margin-top: 8px; }
+    .section-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--sap-blue);
+    }
+    .section-head h2 {
+      margin: 4px 0 6px;
+      font-size: clamp(22px, 3vw, 30px);
+      color: var(--sap-navy);
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 15px;
+    }
+
+    /* Setup Steps Grid */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--sap-blue);
+      color: #fff;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      font-size: 16px;
+    }
+    .step-card h3 { margin: 0 0 8px; font-size: 16.5px; color: var(--sap-navy); }
+    .step-card p { margin: 0; font-size: 14px; color: var(--ink-muted); }
+    code {
+      font-family: var(--font-mono);
+      background: #eef2f7;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.9em;
+      border: 1px solid #d7e0ec;
+    }
+    kbd {
+      font-family: var(--font-mono);
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      border-bottom: 2px solid #020617;
+      white-space: nowrap;
+    }
+    pre.cmd {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px 14px;
+      border-radius: 9px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      margin: 10px 0 0;
+      direction: ltr;
+      text-align: left;
+    }
+
+    /* Quick TOC Pills */
+    .toc-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 26px;
+      box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+    }
+    .toc-bar a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sap-navy);
+      background: #eef4fc;
+      border: 1px solid #c9dff8;
+      padding: 5px 11px;
+      border-radius: 999px;
+      transition: all 0.15s;
+    }
+    .toc-bar a:hover {
+      background: var(--sap-blue);
+      color: #fff;
+      border-color: var(--sap-blue);
+    }
+
+    /* Chapter Cards (Annotated Screenshots) */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 30px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .chapter-head {
+      padding: 18px 22px;
+      background: linear-gradient(180deg, #fafcff 0%, #f1f5fb 100%);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ch-num {
+      background: var(--sap-navy);
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    .chapter-head h3 {
+      margin: 0;
+      font-size: 19px;
+      color: var(--sap-navy);
+    }
+    .ch-tag {
+      margin-inline-start: auto;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .chapter-body {
+      padding: 20px 22px 24px;
+    }
+    .chapter-desc {
+      margin: 0 0 16px;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+    .shot-frame {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid #cbd5e1;
+      background: #0f172a;
+      cursor: zoom-in;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .shot-frame:hover {
+      border-color: var(--sap-blue);
+      box-shadow: 0 12px 28px rgba(0, 112, 242, 0.16);
+    }
+    .shot-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .zoom-hint {
+      position: absolute;
+      bottom: 10px;
+      inset-inline-end: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .callout-list {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 10px;
+    }
+    .callout-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13.8px;
+    }
+    .dot {
+      flex: 0 0 24px;
+      height: 24px;
+      border-radius: 50%;
+      color: #fff;
+      font-weight: 800;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .dot.blue { background: var(--sap-blue); }
+    .dot.red { background: var(--red); }
+    .dot.green { background: var(--green); }
+    .dot.amber { background: var(--amber); }
+    .dot.purple { background: var(--purple); }
+    .dot.cyan { background: #0891b2; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    table.ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    table.ref-table th {
+      background: var(--sap-navy);
+      color: #fff;
+      text-align: start;
+      padding: 11px 14px;
+      font-weight: 700;
+    }
+    table.ref-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.ref-table tr:nth-child(even) td { background: #f8fafc; }
+
+    /* Scope / Comparison Grid */
+    .scope-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .scope-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+    .scope-card.yes { border-top: 4px solid var(--green); }
+    .scope-card.no { border-top: 4px solid var(--amber); }
+    .scope-card h3 { margin: 0 0 12px; font-size: 17px; }
+    .scope-card ul { margin: 0; padding-inline-start: 20px; font-size: 14.2px; color: var(--ink-muted); }
+    .scope-card li { margin-bottom: 7px; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 10px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      inset-inline-end: 20px;
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    footer a { color: var(--sap-blue); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== TOP NAVIGATION ==================== -->
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a class="brand" href="#">
+        <span class="sap-pill">SAP</span>
+        <span>ABAP Local Sandbox IDE</span>
+      </a>
+      <div class="nav-links">
+        <a href="#setup"><span class="en">Setup</span><span class="ar">التثبيت</span></a>
+        <a href="#tour"><span class="en">Visual Guide</span><span class="ar">الدليل المصور</span></a>
+        <a href="#ch-debugger"><span class="en">Debugger</span><span class="ar">الـ Debugger</span></a>
+        <a href="#ch-se24"><span class="en">SE24 &amp; SE16N</span><span class="ar">SE24 و SE16N</span></a>
+        <a href="#shortcuts"><span class="en">Shortcuts</span><span class="ar">الاختصارات</span></a>
+        <a href="#scope"><span class="en">Scope</span><span class="ar">ملاحظات مهمة</span></a>
+        <button class="lang-btn" id="lang-toggle" title="Switch English / Arabic">🌐 العربية</button>
+        <a class="nav-dl" href="https://github.com/OmarKsbaa/sap-abap-local-sandbox/archive/refs/heads/main.zip">
+          <span class="en">⬇ Download ZIP</span><span class="ar">⬇ تحميل ZIP</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">
+        <span>⚡</span>
+        <span class="en">100% Offline Local ABAP Practice Environment · Windows / macOS / Linux</span>
+        <span class="ar">بيئة تدريب SAP ABAP محلية 100% أوفلاين · تعمل على Windows و macOS و Linux</span>
+      </div>
+
+      <h1>
+        <span class="en">SAP ABAP Offline Local Sandbox IDE<br/>Complete Visual User Guide</span>
+        <span class="ar">دليل استخدام SAP ABAP Local Sandbox IDE<br/>الشرح الكامل بالصور والأسهم</span>
+      </h1>
+
+      <p class="lead">
+        <span class="en">Built for students &amp; developers who want to practice writing real ABAP code by hand — OOP, Selection Screens, Interactive ALV Grids, Live Debugging, SE24 Global Classes, Adobe Forms &amp; ABAP Unit — whenever the real SAP training server is slow or down.</span>
+        <span class="ar">معمول مخصوص للشباب اللي عايزين يتدربوا ويكتبوا كود ABAP بإيديهم بسرعة (OOP، Selection Screens، ALV Grid، Debugger خطوة بخطوة، SE24 Global Classes، Adobe Forms و ABAP Unit) في أي وقت السيرفر الحقيقي واقع أو بيعلق فيه.</span>
+      </p>
+
+      <div class="disclaimer-box">
+        <span class="en"><strong>⚠ Important Note — Not a Live SAP Server:</strong> This tool is <strong>not</strong> a hosted live SAP S/4HANA system. It is a lightweight, temporary <strong>offline local sandbox</strong> that runs on your own PC (powered by <code>@abaplint</code> + local SQLite + Monaco Editor) so you can practice coding, syntax checking, debugging, and exam FSDs anytime without waiting for server access.</span>
+        <span class="ar"><strong>⚠ تنويه مهم — ده مش سيرفر SAP لايف:</strong> البرنامج ده <strong>مش</strong> نسخة أونلاين أو سيرفر SAP S/4HANA حقيقي — دي <strong>بيئة تدريب محلية أوفلاين (Local Sandbox)</strong> بتشتغل على جهازك الشخصي (عن طريق <code>@abaplint</code> + SQLite محلي + Monaco Editor) مصممة مؤقتاً عشان تتمرن على كتابة الكود بإيدك وتجرب الـ Output والـ Errors والـ Debugging والـ FSDs حتى لو السيستم واقع.</span>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/OmarKsbaa/sap-abap-local-sandbox/archive/refs/heads/main.zip">
+          <span class="en">⬇ Download Sandbox (ZIP)</span>
+          <span class="ar">⬇ تحميل البرنامج (ZIP)</span>
+        </a>
+        <a class="btn btn-sap" href="#tour">
+          <span class="en">📖 Start Annotated Visual Guide</span>
+          <span class="ar">📖 ابدأ الشرح المصوّر بالأسهم</span>
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/OmarKsbaa/sap-abap-local-sandbox" target="_blank" rel="noopener">
+          <span class="en">💻 View GitHub Repo</span>
+          <span class="ar">💻 فتح الـ GitHub Repo</span>
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="k">SE38 + SE80</div>
+          <div class="v"><span class="en">Strict SAP Autocomplete, Patterns &amp; Activate</span><span class="ar">Autocomplete ذكي + Pattern + Activate</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="k">ALV + Console</div>
+          <div class="v"><span class="en">SALV, GUI ALV, REUSE, Colors, Filter &amp; WRITE</span><span class="ar">جداول ALV تفاعلية + Console لـ WRITE</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="k">Live Debugger</div>
+          <div class="v"><span class="en">/h, Breakpoints, F5/F6/F7/F8 &amp; Watchpoints</span><span class="ar">Breakpoints و F5/F6/F7/F8 و Watchpoints</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="k">SE24 + SE16N + SFP</div>
+          <div class="v"><span class="en">7-Tab Class Builder, SQLite Tables &amp; Forms</span><span class="ar">كلاسات SE24 + جداول SQLite + فورمات SFP</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="container">
+
+    <!-- ==================== QUICK SETUP ==================== -->
+    <section id="setup">
+      <div class="section-head">
+        <div class="section-eyebrow"><span class="en">Get Started in 2 Minutes</span><span class="ar">شغّله في دقيقتين</span></div>
+        <h2><span class="en">How to Download &amp; Run on Your PC</span><span class="ar">إزاي تنزله وتشغّله على جهازك</span></h2>
+        <p><span class="en">Runs locally with zero SAP GUI installation — only Node.js is required once.</span><span class="ar">بيشتغل على جهازك من غير SAP GUI — محتاج بس Node.js مرة واحدة.</span></p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3><span class="en">Install Node.js (Once)</span><span class="ar">تثبيت Node.js (مرة واحدة)</span></h3>
+          <p>
+            <span class="en">Download &amp; install <strong>Node.js LTS (v18+)</strong> from <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a>. Skip this if you already have Node.js installed.</span>
+            <span class="ar">نزّل وثبّت <strong>Node.js LTS (نسخة 18 أو أحدث)</strong> من <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a>. لو عندك أصلاً عدي الخطوة دي.</span>
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3><span class="en">Download &amp; Unzip</span><span class="ar">تحميل وفك الضغط</span></h3>
+          <p>
+            <span class="en">Click <strong>Download ZIP</strong> above (or <code>git clone</code> the repo) and extract the folder anywhere on your PC (e.g., <code>D:\abap_sandbox</code>).</span>
+            <span class="ar">اضغط <strong>تحميل ZIP</strong> من فوق (أو اعمل <code>git clone</code>) وفك الضغط في أي فولدر على جهازك.</span>
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3><span class="en">Double-Click Launcher</span><span class="ar">دبل كليك للتشغيل</span></h3>
+          <p>
+            <span class="en">Double-click <code>START_ABAP_SANDBOX.bat</code>. First run installs dependencies automatically (~30 sec). After that, it works <strong>100% offline</strong> at <code>http://localhost:3456</code>!</span>
+            <span class="ar">اضغط دبل كليك على <code>START_ABAP_SANDBOX.bat</code>. أول مرة بس هينزّل المكتبات أوتوماتيك (~30 ثانية) وبعدها هيشتغل <strong>100% أوفلاين</strong> على <code>http://localhost:3456</code>!</span>
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h3><span class="en">Bonus: Install as Desktop App</span><span class="ar">ميزة إضافية: ثبّته كـ App</span></h3>
+          <p>
+            <span class="en">In Chrome or Edge, click the <strong>Install App</strong> icon in the address bar so it opens like a native desktop IDE! On Mac/Linux run:</span>
+            <span class="ar">في Chrome أو Edge اضغط أيقونة <strong>Install App</strong> في شريط العنوان عشان ينزل عندك كـ برنامج ديسكتوب مستقل! ولو على Mac/Linux شغّل:</span>
+          </p>
+          <pre class="cmd">chmod +x START_ABAP_SANDBOX.sh
+./START_ABAP_SANDBOX.sh</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ANNOTATED VISUAL TOUR ==================== -->
+    <section id="tour">
+      <div class="section-head">
+        <div class="section-eyebrow"><span class="en">Step-by-Step Illustrated Handbook</span><span class="ar">كتاب الدليل المصوّر حتة حتة</span></div>
+        <h2><span class="en">Every Screen &amp; Feature Explained with Arrows</span><span class="ar">شرح كل شاشة وزرار في البرنامج بالأسهم</span></h2>
+        <p><span class="en">Click any screenshot to zoom in full-screen. Follow the numbered arrows on each image.</span><span class="ar">اضغط على أي صورة عشان تكبرها بشاشة كاملة، وامشي مع الأرقام والأسهم على كل صورة.</span></p>
+      </div>
+
+      <div class="toc-bar">
+        <a href="#ch-overview">01 Overview</a>
+        <a href="#ch-problems">02 Check &amp; Activate</a>
+        <a href="#ch-selscreen">03 Selection Screen</a>
+        <a href="#ch-console">04 Console (WRITE)</a>
+        <a href="#ch-alv">05 ALV Grid</a>
+        <a href="#ch-unit">06 ABAP Unit</a>
+        <a href="#ch-st22">07 ST22 &amp; ST05</a>
+        <a href="#ch-debugger">08 Live Debugger</a>
+        <a href="#ch-se24">09 SE24 Classes</a>
+        <a href="#ch-se16n">10 SE16N Tables</a>
+        <a href="#ch-form">11 Adobe Form Output</a>
+        <a href="#ch-sfp">12 Mini-SFP Designer</a>
+        <a href="#ch-pattern">13 Pattern &amp; Themes</a>
+      </div>
+
+      <!-- CHAPTER 01 -->
+      <article class="chapter" id="ch-overview">
+        <div class="chapter-head">
+          <span class="ch-num">01</span>
+          <h3><span class="en">Full IDE Overview (SE38 / SE80 Workspace)</span><span class="ar">نظرة شاملة على واجهة البرنامج (SE38 / SE80)</span></h3>
+          <span class="ch-tag">SE38 · SE80</span>
+        </div>
+        <div class="chapter-body">
+          <p class="chapter-desc">
+            <span class="en">When you open <code>http://localhost:3456</code>, you land directly in the SE38/SE80 workspace modeled after SAP GUI. Everything is split into 4 zones: the Top Command Toolbar, the Left Object Navigator, the Center ABAP Code Editor, and the Bottom Output Panels.</span>
+            <span class="ar">أول ما تفتح البرنامج على <code>http://localhost:3456</code> بتدخل مباشرة على واجهة شبه الـ SE38/SE80. الشاشة متقسمة 4 أجزاء: شريط الأوامر فوق، القايمة الجانبية على الشمال، محرر الكود في النص، وشاشة النتائج تحت.</span>
+          </p>
+          <div class="shot-frame" data-zoom="assets/guide/01_overview.png">
+            <img src="assets/guide/01_overview.png" alt="Full IDE Overview" loading="lazy" />
+            <span class="zoom-hint">🔍 Click to zoom</span>
+          </div>
+          <ul class="callout-list">
+            <li><span class="dot blue">1</span><div><span class="en"><strong>SAP Command Field:</strong> Type real SAP commands like <code>/h</code> (arm debugger), <code>/nSE24</code>, <code>/oSE16N</code> (opens a 2nd window for split-screen!), <code>SFP</code>, or any table name like <code>EKKO</code>.</span><span class="ar"><strong>خانة الـ T-Codes:</strong> اكتب فيها أوامر زي <code>/h</code> للديباجر، <code>/nSE24</code> لفتح SE24 في نفس الصفحة، <code>/oSE16N</code> لفتح صفحة جديدة تقسم بيها الشاشة، أو اسم أي جدول زي <code>EKKO</code>.</span></div></li>
+            <li><span class="dot red">2</span><div><span class="en"><strong>Execute (<kbd>F8</kbd>) &amp; Debug (<kbd>Ctrl+F8</kbd>):</strong> Runs your report or launches the live stepping debugger immediately.</span><span class="ar"><strong>تشغيل (<kbd>F8</kbd>) وديباج (<kbd>Ctrl+F8</kbd>):</strong> لتشغيل البرنامج أو فتح الـ Debugger خطوة بخطوة.</span></div></li>
+            <li><span class="dot green">3</span><div><span class="en"><strong>Check (<kbd>Ctrl+F2</kbd>) &amp; Activate (<kbd>Ctrl+F3</kbd>):</strong> Check validates syntax &amp; types; <strong>Activate</strong> saves + checks in one shortcut just like SAP!</span><span class="ar"><strong>فحص (<kbd>Ctrl+F2</kbd>) و Activate (<kbd>Ctrl+F3</kbd>):</strong> زرار <strong>Activate</strong> بيحفظ الكود ويعمل Syntax &amp; Type Check في خطوة واحدة زي SAP بالظبط.</span></div></li>
+            <li><span class="dot purple">4</span><div><span class="en"><strong>SY-UNAME · Exam Timer · Themes:</strong> Switch simulated SAP user (e.g. <code>OMAR</code> / <code>ISLAM</code>), start the 4-hour exam countdown, or switch between 4 light/dark themes.</span><span class="ar"><strong>SY-UNAME وتايمر الامتحان والثيمات:</strong> غيّر اسم المستخدم <code>SY-UNAME</code>، شغّل عدّاد الـ 4 ساعات للامتحان، أو اختار من 4 ثيمات (فاتح وغامق).</span></div></li>
+            <li><span class="dot amber">5</span><div><span class="en"><strong>Left Navigator Tabs:</strong> Switch between <strong>SE80</strong> (Programs &amp; Global Classes), <strong>SE16N</strong> (Database Tables), <strong>FSDs</strong> (Exam Specs &amp; Drills), and <strong>SFP</strong> (Adobe Forms). Collapse with <kbd>Ctrl+B</kbd>.</span><span class="ar"><strong>تابات الشمال:</strong> تنقّل بين <strong>SE80</strong> (البرامج والكلاسات)، <strong>SE16N</strong> (جداول الداتا)، <strong>FSDs</strong> (مسائل وتمارين الامتحان)، و <strong>SFP</strong> (الفورمات). تقدر تقفلها وتفتحها بـ <kbd>Ctrl+B</kbd>.</span></div></li>
+            <li><span class="dot blue">6</span><div><span class="en"><strong>ABAP Code Editor (Monaco):</strong> Context-aware SAP autocomplete, block templates (<code>IF</code>, <code>LOOP AT</code>, <code>CASE</code>, <code>TRY</code>), Pretty Printer (<kbd>Shift+F1</kbd>), and Double-Click on any table/class name to jump straight to SE16N/SE24!</span><span class="ar"><strong>محرر كود ABAP:</strong> فيه Autocomplete ذكي زي SAP، قوالب جاهزة لـ <code>IF</code> و <code>LOOP AT</code> و <code>CASE</code>، زرار Pretty Printer (<kbd>Shift+F1</kbd>)، ودبل كليك على اسم أي جدول يفتحه في SE16N.</span></div></li>
+            <li><span class="dot cyan">7</span><div><span class="en"><strong>Bottom Output Panels:</strong> All runtime outputs live here — <em>Problems</em>, <em>Selection Screen</em>, <em>ALV Grid</em>, <em>Console</em>, <em>Adobe Form</em>, <em>ABAP Unit</em>, <em>ST22/ST05</em>, and <em>Debugger</em>. Collapse/expand with <kbd>Ctrl+J</kbd>.</span><span class="ar"><strong>شاشة النتائج تحت:</strong> كل مخرجات البرنامج بتظهر هنا في التابات دي — <em>Problems</em>، <em>Selection Screen</em>، <em>ALV Grid</em>، <em>Console</em>، <em>Adobe Form</em>، <em>ABAP Unit</em>، <em>ST22/ST05</em>، و <em>Debugger</em>. تقدر تخفيها وتظهرها بـ <kbd>Ctrl+J</kbd>.</span></div></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- CHAPTER 02 -->
+      <article class="chapter" id="ch-problems">
+        <div class="chapter-head">
+          <span class="ch-num">02</span>
+          <h3><span class="en">Syntax Check, Activate &amp; "Why / Fix" Error Diagnostics</span><span class="ar">فحص الأخطاء (Check / Activate) وشرح المشكلة وحلها</span></h3>
+          <span class="ch-tag">Ctrl+F2 · Ctrl+F3</span>
+        </div>
+        <div class="chapter-body">
+          <p class="chapter-desc">
+            <span class="en">Powered by the real <code>@abaplint/core</code> parser &amp; type checker. Errors appear live as you type (and immediately when pressing <kbd>Ctrl+F2</kbd> or <kbd>Ctrl+F3</kbd>) with human-readable <strong>WHY</strong> and <strong>FIX</strong> explanations instead of cryptic parser messages.</span>
+            <span class="ar">بيشتغل بمحرك <code>@abaplint/core</code> الحقيقي. الأخطاء بتظهر تحت الكود أوتوماتيك وأنت بتكتب (أو لما تضغط <kbd>Ctrl+F2</kbd> أو <kbd>Ctrl+F3</kbd>) مع شرح واضح جداً <strong>ليه الغلط حصل (WHY)</strong> و<strong>إزاي تصلّحه (FIX)</strong>.</span>
+          </p>
+          <div class="shot-frame" data-zoom="assets/guide/02_problems_activate.png">
+            <img src="assets/guide/02_problems_activate.png" alt="Problems and Activate Diagnostics" loading="lazy" />
+            <span class="zoom-hint">🔍 Click to zoom</span>
+          </div>
+          <ul class="callout-list">
+            <li><span class="dot green">1</span><div><span class="en"><strong>Activate (<kbd>Ctrl+F3</kbd>):</strong> Saves your file + runs a full Syntax &amp; Type Check. Turns the top pill green (<code>Active</code>) when 0 errors remain.</span><span class="ar"><strong>زرار Activate (<kbd>Ctrl+F3</kbd>):</strong> بيحفظ الملف ويعمل فحص كامل للكود. لو مفيش أخطاء بيكتبلك <code>Active</code> بالأخضر.</span></div></li>
+            <li><span class="dot red">2</span><div><span class="en"><strong>Exact Red Squiggles:</strong> Underlines the exact offending token (for example <code>{p_lifnr}</code> missing spaces inside string templates, or an undeclared variable). Hover to read the tooltip.</span><span class="ar"><strong>الخط الأحمر تحت الغلط بالظبط:</strong> بيشاور على الكلمة الغلط تحديداً (زي <code>{p_lifnr}</code> الناقصة مسافات أو متغير مش متعرّف) ولو وقفت بالماوس يطلعلك الشرح.</span></div></li>
+            <li><span class="dot amber">3</span><div><span class="en"><strong>Problems Tab:</strong> Shows live error count. Click any row to jump the cursor directly to that exact line and column.</span><span class="ar"><strong>تاب Problems:</strong> بيعرض عدد الأخطاء. لو ضغطت على أي سطر فيه بينقلك فوراً للسطر الغلط في الكود.</span></div></li>
+            <li><span class="dot blue">4</span><div><span class="en"><strong>SAP-Style WHY &amp; FIX Cards:</strong> Tells you clearly <em>why</em> ABAP rejected the line and the exact corrected syntax (e.g. <code>Replace {p_lifnr} with { p_lifnr }</code>).</span><span class="ar"><strong>شرح WHY و FIX:</strong> بيشرحلك بالظبط ليه ABAP رفض السطر ويديك التصليح الصح جاهز زي <code>Replace {p_lifnr} with { p_lifnr }</code>.</span></div></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- CHAPTER 03 -->
+      <article class="chapter" id="ch-selscreen">
+        <div class="chapter-head">
+          <span class="ch-num">03</span>
+          <h3><span class="en">Selection Screen (PARAMETERS &amp; SELECT-OPTIONS)</span><span class="ar">شاشة الإدخال (Selection Screen)</span></h3>
+          <span class="ch-tag">F8 Execute</span>
+        </div>
+        <div class="chapter-body">
+          <p class="chapter-desc">
+            <span class="en">Whenever your report declares <code>PARAMETERS</code> or <code>SELECT-OPTIONS</code>, pressing <kbd>F8</kbd> once automatically renders an interactive SAP Selection Screen before running <code>START-OF-SELECTION</code>.</span>
+            <span class="ar">أول ما تكتب <code>PARAMETERS</code> أو <code>SELECT-OPTIONS</code> في برنامجك وتضغط <kbd>F8</kbd> أول مرة، بيفتحلك شاشة Selection Screen تفاعلية تدخل فيها التواريخ والـ Ranges والـ Checkboxes قبل ما الكود يشتغل.</span>
+          </p>
+          <div class="shot-frame" data-zoom="assets/guide/03_selection_screen.png">
+            <img src="assets/guide/03_selection_screen.png" alt="Selection Screen Tab" loading="lazy" />
+            <span class="zoom-hint">🔍 Click to zoom</span>
+          </div>
+          <ul class="callout-list">
+            <li><span class="dot blue">1</span><div><span class="en"><strong>First <kbd>F8</kbd>:</strong> Parses your Selection Screen blocks and switches to the Selection Screen tab.</span><span class="ar"><strong>أول ضغطة <kbd>F8</kbd>:</strong> بتقرأ الـ Selection Screen Blocks وتفتحلك شاشة الإدخال.</span></div></li>
+            <li><span class="dot amber">2</span><div><span class="en"><strong>Selection Screen Tab:</strong> A blue indicator dot shows this report has selection inputs.</span><span class="ar"><strong>تاب Selection Screen:</strong> النقطة الزرقاء معناها إن البرنامج ده فيه شاشة إدخال.</span></div></li>
+            <li><span class="dot green">3</span><div><span class="en"><strong>Interactive Inputs &amp; Second <kbd>F8</kbd>:</strong> Edit Low/High range values, obligatory fields, or checkboxes, then click <strong>Execute (F8)</strong> (or press <kbd>F8</kbd> again) to run!</span><span class="ar"><strong>تعديل القيم وتشغيل تاني <kbd>F8</kbd>:</strong> عدّل القيم والـ Ranges والـ Checkboxes، واضغط <strong>Execute (F8)</strong> عشان يشغّل الكود.</span></div></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- CHAPTER 04 -->
+      <article class="chapter" id="ch-console">
+        <div class="chapter-head">
+          <span class="ch-num">04</span>
+          <h3><span class="en">Console Tab — Where All <code>WRITE:</code> Outputs Appear</span><span class="ar">تاب الـ Console — المكان اللي بيظهر فيه كل ناتج الـ <code>WRITE:</code></span></h3>
+          <span class="ch-tag">WRITE: / ...</span>
+        </div>
+        <div class="chapter-body">
+          <p class="chapter-desc">
+            <span class="en">Every classic ABAP <code>WRITE: / ...</code> statement prints directly into the <strong>Console</strong> tab, making it super fast to test OOP logic, string templates, loops, exceptions, and calculations.</span>
+            <span class="ar">أي جملة <code>WRITE: / ...</code> بتكتبها في الكود بيطلع ناتجها هنا في تاب الـ <strong>Console</strong> — مثالي للتدريب السريع على الـ OOP والـ Loops والـ String Templates والحسابات.</span>
+          </p>
+          <div class="shot-frame" data-zoom="assets/guide/04_console_writes.png">
+            <img src="assets/guide/04_console_writes.png" alt="Console Output Tab" loading="lazy" />
+            <span class="zoom-hint">🔍 Click to zoom</span>
+          </div>
+          <ul class="callout-list">
+            <li><span class="dot blue">1</span><div><span class="en"><strong>ABAP <code>WRITE:</code> Statements:</strong> Supports <code>WRITE: /</code>, string templates <code>|... { lv_var }|</code>, and multiple comma-separated expressions.</span><span class="ar"><strong>جمل <code>WRITE:</code> في الكود:</strong> بيدعم <code>WRITE: /</code> والـ String Templates زي <code>|... { lv_var }|</code> وطباعة أكتر من قيمة في نفس السطر.</span></div></li>
+            <li><span class="dot amber">2</span><div><span class="en"><strong>Console Tab &amp; Line Badge:</strong> Shows the exact number of printed lines and auto-focuses after execution when there is console output.</span><span class="ar"><strong>تاب Console وعداد السطور:</strong> بيكتبلك طبع كام سطر وبيفتح أوتوماتيك بعد التشغيل.</span></div></li>
+            <li><span class="dot green">3</span><div><span class="en"><strong>Printed Output Stream:</strong> Displays every line in clean monospace formatting — great for verifying OOP Polymorphism, Events, and Friends output!</span><span class="ar"><strong>شاشة المخرجات:</strong> بتعرض كل السطور المطبوعة بشكل واضح ومنظّم عشان تتأكد إن اللوجيك بتاعك شغال صح.</span></div></li>
+            <li><span class="dot purple">4</span><div><span class="en"><strong>Execution Timing (ms):</strong> Displays how fast your ABAP report ran locally.</span><span class="ar"><strong>وقت التنفيذ (ms):</strong> بيعرضلك البرنامج خلص في كام مللي ثانية.</span></div></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- CHAPTER 05 -->
+      <article class="chapter" id="ch-alv">
+        <div class="chapter-head">
+          <span class="ch-num">05</span>
+          <h3><span class="en">Interactive ALV Grid (SALV, GUI ALV &amp; REUSE_ALV)</span><span class="ar">جدول الـ ALV التفاعلي (SALV و GUI ALV و REUSE)</span></h3>
+          <span class="ch-tag">CL_SALV_TABLE · CL_GUI_ALV_GRID</span>
+        </div>
+        <div class="chapter-body">
+          <p class="chapter-desc">
+            <span class="en">This is the <strong>ALV Grid</strong> tab! It renders real interactive tables from <code>CL_SALV_TABLE</code>, <code>CL_GUI_ALV_GRID</code>, and <code>REUSE_ALV_GRID_DISPLAY</code> — complete with Zebra striping, Row/Column/Cell SAP colors (<code>C100</code>–<code>C711</code>), Multi-Row Selection, Field Catalogs, Column Filters, Sorting, Automatic Totals, Editable Z-Tables, Double-Click drilldown, Docking/Popup ALVs, and <kbd>F3</kbd> Back!</span>
+            <span class="ar">ده تاب الـ <strong>ALV Grid</strong> اللي بتطلع فيه الجداول من <code>CL_SALV_TABLE</code> و <code>CL_GUI_ALV_GRID</code> و <code>REUSE_ALV_GRID_DISPLAY</code> — وبيدعم الـ Zebra، ألوان الصفوف والخلايا والأعمدة، اختيار أكتر من صف (Multi-Select)، الـ Field Catalog، الفلترة، الترتيب، التوتال، الـ Double-Click لفتح تفاصيل تانية، والـ Docking/Popup ALV والرجوع بـ <kbd>F3</kbd>.</span>
+          </p>
+          <div class="shot-frame" data-zoom="assets/guide/05_alv_grid.png">
+            <img src="assets/guide/05_alv_grid.png" alt="Interactive ALV Grid Tab" loading="lazy" />
+            <span class="zoom-hint">🔍 Click to zoom</span>
+          </div>
+          <ul class="callout-list">
+            <li><span class="dot blue">1</span><div><span class="en"><strong>ALV Grid Tab:</strong> Displays one or multiple grids (including stacked Docking ALVs or Popup modal ALVs).</span><span class="ar"><strong>تاب ALV Grid:</strong> بيعرض جدول واحد أو أكتر (بما فيها الـ Docking ALV والـ Popup ALV).</span></div></li>
+            <li><span class="dot amber">2</span><div><span class="en"><strong>ALV Toolbar:</strong> Quick search across all columns, toggle <strong>⛛ Filter</strong>, <strong>CSV Export</strong>, plus any custom buttons you add in ABAP!</span><span class="ar"><strong>تولبار الـ ALV:</strong> بحث سريع، زرار <strong>⛛ Filter</strong>، تصدير <strong>CSV</strong>، وأي أزرار Custom بتضيفها في الكود!</span></div></li>
+            <li><span class="dot purple">3</span><div><span class="en"><strong>Interactive Column Filter Bar:</strong> Filter any column live with <code>CONTAINS</code>, <code>EQ</code>, <code>NE</code>, <code>GT</code>, <code>GE</code>, <code>LT</code>, <code>LE</code>.</span><span class="ar"><strong>شريط الفلترة التفاعلي:</strong> فلتر أي عمود لايف بشروط زي يساوي، أكبر من، أصغر من، أو يحتوي على.</span></div></li>
+            <li><span class="dot green">4</span><div><span class="en"><strong>Auto SUM Totals &amp; Double-Click Drilldown:</strong> Currency/quantity totals compute automatically, and double-clicking any row triggers your ABAP <code>DOUBLE_CLICK</code> / <code>LINK_CLICK</code> event handler!</span><span class="ar"><strong>صف التوتال والـ Double-Click:</strong> بيجمع أعمدة المبالغ أوتوماتيك، ولو عملت دبل كليك على أي صف بيشغّل الـ Event Handler بتاعك في ABAP!</span></div></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- CHAPTER 06 -->
+      <article class="chapter" id="ch-unit">
+        <div class="chapter-head">
+          <span class="ch-num">06</span>
+          <h3><span class="en">ABAP Unit Testing Tab (<code>FOR TESTING</code>)</span><span class="ar">تاب اختبارات الـ ABAP Unit</span></h3>
+          <span class="ch-tag">Ctrl+Shift+U</span>
+        </div>
+        <div class="chapter-body">
+          <p class="chapter-desc">
+            <span class="en">This is the <strong>ABAP Unit</strong> runner! Press <kbd>Ctrl+Shift+U</kbd> (or click <strong>Unit</strong> in the top toolbar) to execute every local <code>CLASS ... FOR TESTING</code> method and inspect <code>CL_ABAP_UNIT_ASSERT</code> results.</span>
+            <span class="ar">ده تاب الـ <strong>ABAP Unit Testing</strong>! اضغط <kbd>Ctrl+Shift+U</kbd> (أو زرار <strong>Unit</strong> فوق) عشان يشغّل كل كلاسات الـ <code>FOR TESTING</code> في برنامجك ويعرضلك كل Test نجح ولا فشل بالمللي ثانية.</span>
+          </p>
+          <div class="shot-frame" data-zoom="assets/guide/06_abap_unit.png">
+            <img src="assets/guide/06_abap_unit.png" alt="ABAP Unit Testing Tab" loading="lazy" />
+            <span class="zoom-hint">🔍 Click to zoom</span>
+          </div>
+          <ul class="callout-list">
+            <li><span class="dot purple">1</span><div><span class="en"><strong>Unit Button (<kbd>Ctrl+Shift+U</kbd>):</strong> Runs all unit test methods in the active program without needing to run the main report.</span><span class="ar"><strong>زرار Unit (<kbd>Ctrl+Shift+U</kbd>):</strong> بيشغّل اختبارات الـ Unit مباشرة من غير ما يشغّل باقي البرنامج.</span></div></li>
+            <li><span class="dot blue">2</span><div><span class="en"><strong>Pass/Total Counter Badge:</strong> Shows <code>2/2</code> in green when all tests pass, or red if any assertion fails.</span><span class="ar"><strong>عداد النجاح (2/2):</strong> بيلوّن بالأخضر لو كل الاختبارات نجحت، وبالأحمر لو في Assert فشل.</span></div></li>
+            <li><span class="dot green">3</span><div><span class="en"><strong>Detailed Per-Method Results:</strong> Displays each test class/method name, PASS/FAIL icon, assertion failure diff (expected vs actual), and execution ms.</span><span class="ar"><strong>تفاصيل كل اختبار:</strong> بيعرض اسم كل Method وحالتها PASS/FAIL والفرق بين المتوقع والفعلي لو في فشل.</span></div></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- CHAPTER 07 -->
+      <article class="chapter" id="ch-st22">
+        <div class="chapter-head">
+          <span class="ch-num">07</span>
+          <h3><span class="en">ST22 Short Dump &amp; ST05 Open SQL Tracer</span><span class="ar">تحليل الأعطال (ST22 Dump) وتتبع الـ SQL (ST05 Trace)</span></h3>
+          <span class="ch-tag">ST22 · ST05</span>
+        </div>
+        <div class="chapter-body">
+          <p class="chapter-desc">
+            <span class="en">If your code crashes at runtime (e.g. divide by zero, uncaught exception, illegal type), the <strong>ST22</strong> section shows the short dump and call stack. Below it, <strong>ST05</strong> traces every Open SQL query and even flags <strong>N+1 <code>SELECT</code> inside <code>LOOP</code></strong> performance bugs automatically!</span>
+            <span class="ar">لو الكود عمل Crash وقت التشغيل (زي قسمة على صفر أو Exception مش ممسوك) بيظهرلك في قسم <strong>ST22</strong> تفاصيل الـ Dump والـ Call Stack. وتحته قسم <strong>ST05</strong> بيسجل كل استعلام SQL اتنفذ ويديك تحذير أصفر أوتوماتيك لو عملت <strong><code>SELECT</code> جوه <code>LOOP</code></strong>!</span>
+          </p>
+          <div class="shot-frame" data-zoom="assets/guide/07_st22_st05.png">
+            <img src="assets/guide/07_st22_st05.png" alt="ST22 Dump and ST05 SQL Trace" loading="lazy" />
+            <span class="zoom-hint">🔍 Click to zoom</span>
+          </div>
+          <ul class="callout-list">
+            <li><span class="dot red">1</span><div><span class="en"><strong>ST22 &amp; ST05 Tab:</strong> Shows total traced SQL queries badge (or a red <code>DUMP</code> badge if a runtime error occurred).</span><span class="ar"><strong>تاب ST22 &amp; ST05:</strong> بيعرض عدد استعلامات الـ SQL (أو شارة حمراء <code>DUMP</code> لو حصل Runtime Error).</span></div></li>
+            <li><span class="dot blue">2</span><div><span class="en"><strong>ST22 Runtime Short Dump:</strong> Displays Exception Class, error message, source snippet, and full Call Stack.</span><span class="ar"><strong>شاشة ST22:</strong> بتعرض نوع الـ Exception وسبب الـ Dump والـ Call Stack.</span></div></li>
+            <li><span class="dot amber">3</span><div><span class="en"><strong>ST05 Open SQL Trace + N+1 Detector:</strong> Logs every SQL query, rows returned, ms duration, and highlights repeated queries inside loops!</span><span class="ar"><strong>شاشة ST05 وكاشف الـ N+1:</strong> بتعرض كل SQL اتنفذ وعدد الصفوف ووقته وبتحذرك لو فيه SELECT بيتكرر جوه LOOP!</span></div></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- CHAPTER 08 -->
+      <article class="chapter" id="ch-debugger">
+        <div class="chapter-head">
+          <span class="ch-num">08</span>
+          <h3><span class="en">Live Stepping ABAP Debugger (<code>/h</code> &amp; <code>Ctrl+F8</code>)</span><span class="ar">الـ ABAP Debugger الحقيقي خطوة بخطوة (<code>/h</code> و <code>Ctrl+F8</code>)</span></h3>
+          <span class="ch-tag">F5 · F6 · F7 · F8 · Shift+F4</span>
+        </div>
+        <div class="chapter-body">
+          <p class="chapter-desc">
+            <span class="en">Real statement-by-statement ABAP stepping! Click the editor gutter to drop red Breakpoints, or type <code>/h</code> in the command bar (or press <kbd>Ctrl+F8</kbd>), and step through your code with authentic SAP keys: <kbd>F5</kbd> Step Into, <kbd>F6</kbd> Step Over, <kbd>F7</kbd> Return/Step Out, <kbd>F8</kbd> Continue, and <kbd>Shift+F4</kbd> Watchpoints.</span>
+            <span class="ar">Debugger فعلي بيوقف الكود سطر بسطر! اضغط على هامش السطر لتحط Breakpoint أحمر، أو اكتب <code>/h</code> فوق (أو اضغط <kbd>Ctrl+F8</kbd>) وامشي جوه الكود بنفس أزرار SAP بالظبط: <kbd>F5</kbd> دخول جوه الميثود، <kbd>F6</kbd> خطوة واحدة، <kbd>F7</kbd> خروج من الميثود، <kbd>F8</kbd> تكملة، و <kbd>Shift+F4</kbd> للـ Watchpoints.</span>
+          </p>
+          <div class="shot-frame" data-zoom="assets/guide/08_debugger.png">
+            <img src="assets/guide/08_debugger.png" alt="Live Stepping ABAP Debugger" loading="lazy" />
+            <span class="zoom-hint">🔍 Click to zoom</span>
+          </div>
+          <ul class="callout-list">
+            <li><span class="dot red">1</span><div><span class="en"><strong>Breakpoints &amp; Active Line:</strong> Click next to any line number to toggle a red Breakpoint dot. The currently paused line is highlighted in yellow with an arrow.</span><span class="ar"><strong>الـ Breakpoints والسطر الحالي:</strong> اضغط جنب أي رقم سطر لتحط نقطة Breakpoint حمراء، والسطر اللي واقف عنده الكود بيتلوّن بالأصفر.</span></div></li>
+            <li><span class="dot blue">2</span><div><span class="en"><strong>SAP Stepping Bar:</strong> Use <kbd>F5</kbd>, <kbd>F6</kbd>, <kbd>F7</kbd>, <kbd>F8</kbd>, <strong>Watchpoint (<kbd>Shift+F4</kbd>)</strong> (e.g. pause when <code>LV_TOTAL &gt; 20</code>), or <strong>Stop</strong>.</span><span class="ar"><strong>أزرار التحكم:</strong> <kbd>F5</kbd> و <kbd>F6</kbd> و <kbd>F7</kbd> و <kbd>F8</kbd> وزرار <strong>Watchpoint</strong> (يوقف الكود لما متغير يوصل لقيمة معينة زي <code>LV_TOTAL &gt; 20</code>).</span></div></li>
+            <li><span class="dot green">3</span><div><span class="en"><strong>Live Variables, SY-* Strip, ITABs &amp; Call Stack:</strong> Inspect <code>SY-SUBRC</code>, <code>SY-INDEX</code>, local variables, full internal tables, and even click the pencil icon to edit a variable's value live!</span><span class="ar"><strong>المتغيرات والـ ITABs والـ Call Stack:</strong> شوف قيم <code>SY-SUBRC</code> و <code>SY-INDEX</code> وكل المتغيرات والـ Internal Tables، وكمان تقدر تعدّل قيمة أي متغير لايف من أيقونة القلم!</span></div></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- CHAPTER 09 -->
+      <article class="chapter" id="ch-se24">
+        <div class="chapter-head">
+          <span class="ch-num">09</span>
+          <h3><span class="en">SE24 — 7-Tab Global Class &amp; Interface Builder</span><span class="ar">شاشة SE24 لبناء الـ Global Classes والـ Interfaces</span></h3>
+          <span class="ch-tag">SE24 · F8 Tester</span>
+        </div>
+        <div class="chapter-body">
+          <p class="chapter-desc">
+            <span class="en">Click any <code>ZCL_*</code> class or <code>ZIF_*</code> interface in the left sidebar (or type <code>/nSE24</code>) to practice real SAP SE24 OOP — Inheritance, Abstract classes, Interfaces, Friends, Events, Global Exceptions, 2-way ABAP source sync, and direct <kbd>F8</kbd> method testing!</span>
+            <span class="ar">اضغط على أي Global Class (<code>ZCL_*</code>) أو Interface (<code>ZIF_*</code>) في القايمة الشمال (أو اكتب <code>/nSE24</code>) عشان تتمرن على SE24 الحقيقية — الـ Inheritance والـ Abstract والـ Interfaces والـ Friends والـ Events وتختبر أي Method مباشرة بـ <kbd>F8</kbd>!</span>
+          </p>
+          <div class="shot-frame" data-zoom="assets/guide/09_se24_builder.png">
+            <img src="assets/guide/09_se24_builder.png" alt="SE24 7-Tab Global Class Builder" loading="lazy" />
+            <span class="zoom-hint">🔍 Click to zoom</span>
+          </div>
+          <ul class="callout-list">
+            <li><span class="dot blue">1</span><div><span class="en"><strong>7 Authentic SAP SE24 Tabs:</strong> <em>Properties</em>, <em>Interfaces</em>, <em>Friends</em>, <em>Attributes</em>, <em>Methods</em>, <em>Events</em>, and <em>Types</em> — just like SAP GUI SE24!</span><span class="ar"><strong>الـ 7 تابات الأصليين بتوع SE24:</strong> <em>Properties</em> و <em>Interfaces</em> و <em>Friends</em> و <em>Attributes</em> و <em>Methods</em> و <em>Events</em> و <em>Types</em>.</span></div></li>
+            <li><span class="dot purple">2</span><div><span class="en"><strong>2-Way Sync &amp; F8 Tester:</strong> Toggle <strong>⇄ Source Code</strong> anytime to view/edit pure ABAP, hit <strong>Save &amp; Check</strong>, or click <strong>▶ Test (F8)</strong> to instantiate and call methods directly!</span><span class="ar"><strong>تبديل بين الفورم والكود + اختبار F8:</strong> بدّل بين التابات والكود الخام في أي لحظة بـ <strong>⇄ Source Code</strong>، وجرّب الكلاس والميثودز مباشرة بـ <strong>▶ Test (F8)</strong>!</span></div></li>
+            <li><span class="dot green">3</span><div><span class="en"><strong>Methods, Parameters &amp; Exceptions:</strong> Define <code>IMPORTING/EXPORTING/CHANGING/RETURNING</code> parameters and <code>RAISING</code> exceptions, then double-click a method row (or click <code>Code</code>) to write its implementation.</span><span class="ar"><strong>الميثودز والباراميترز:</strong> عرّف الباراميترز والـ Exceptions واضغط دبل كليك على أي Method (أو زرار <code>Code</code>) عشان تكتب الكود بتاعها.</span></div></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- CHAPTER 10 -->
+      <article class="chapter" id="ch-se16n">
+        <div class="chapter-head">
+          <span class="ch-num">10</span>
+          <h3><span class="en">SE11 / SE16N — Dictionary &amp; Pre-Seeded SQLite Data Browser</span><span class="ar">متصفح الجداول والداتا (SE11 / SE16N)</span></h3>
+          <span class="ch-tag">SE16N · SE11 · SQLite</span>
+        </div>
+        <div class="chapter-body">
+          <p class="chapter-desc">
+            <span class="en">Every standard training table (<code>EKKO</code>, <code>EKPO</code>, <code>LFA1</code>, <code>MARA</code>, <code>BKPF</code>, <code>BSEG</code>, <code>MKPF</code>, <code>MSEG</code>, <code>SCARR</code>, <code>SPFLI</code>, plus custom <code>Z*</code> tables) comes pre-seeded in a real local SQLite database so your <code>SELECT</code>, <code>JOIN</code>, <code>MODIFY</code>, and <code>UPDATE</code> queries return real data offline!</span>
+            <span class="ar">كل جداول التدريب الأساسية (<code>EKKO</code>، <code>EKPO</code>، <code>LFA1</code>، <code>MARA</code>، <code>BKPF</code>، <code>BSEG</code>، <code>MKPF</code>، <code>MSEG</code>، <code>SCARR</code>، <code>SPFLI</code> بالإضافة لجداول <code>Z*</code>) متعبية جاهزة في قاعدة بيانات SQLite محلية عشان تكتب <code>SELECT</code> و <code>JOIN</code> و <code>MODIFY</code> وتطلعلك داتا حقيقية أوفلاين!</span>
+          </p>
+          <div class="shot-frame" data-zoom="assets/guide/10_se16n_browser.png">
+            <img src="assets/guide/10_se16n_browser.png" alt="SE16N Data Browser" loading="lazy" />
+            <span class="zoom-hint">🔍 Click to zoom</span>
+          </div>
+          <ul class="callout-list">
+            <li><span class="dot amber">1</span><div><span class="en"><strong>Pre-Seeded SAP &amp; Z-Tables:</strong> Shows every table and its live row count. Tip: Double-click any table name inside the ABAP editor to jump right here!</span><span class="ar"><strong>قائمة الجداول:</strong> بتعرض كل جدول وفيه كام صف. (تقدر تضغط دبل كليك على اسم أي جدول جوه الكود وهيفتحهولك هنا علطول!)</span></div></li>
+            <li><span class="dot red">2</span><div><span class="en"><strong>+ New Z-Table &amp; Reset DB:</strong> Create your own custom <code>Z*</code> database table with custom fields, or reset modified rows back to clean training defaults in 1 click.</span><span class="ar"><strong>إنشاء جدول Z جديد و Reset للـ DB:</strong> اعمل جدول <code>Z*</code> خاص بيك، أو رجّع الداتا لحالتها الأصلية في ضغطة واحدة.</span></div></li>
+            <li><span class="dot blue">3</span><div><span class="en"><strong>SE16N Data vs. SE11 Schema:</strong> Switch between browsing live rows and inspecting exact SAP Data Elements, field types, lengths, and primary keys.</span><span class="ar"><strong>التبديل بين SE16N و SE11:</strong> بدّل بين عرض الصفوف (Data) وعرض هيكل الجدول والـ Data Elements والـ Primary Keys (Schema).</span></div></li>
+            <li><span class="dot green">4</span><div><span class="en"><strong>Live Local SQLite Rows:</strong> Updates immediately when your ABAP program runs <code>INSERT</code>, <code>UPDATE</code>, <code>MODIFY</code>, or Editable ALV Save.</span><span class="ar"><strong>صفوف الداتا الحقيقية:</strong> بتتحدث لايف لما برنامجك ينفذ <code>INSERT</code> أو <code>UPDATE</code> أو <code>MODIFY</code> أو حفظ من Editable ALV.</span></div></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- CHAPTER 11 -->
+      <article class="chapter" id="ch-form">
+        <div class="chapter-head">
+          <span class="ch-num">11</span>
+          <h3><span class="en">Live Adobe Form Output Preview (<code>FP_JOB_OPEN</code> / <code>FP_JOB_CLOSE</code>)</span><span class="ar">عرض فواتير ومستندات الـ Adobe Form لايف</span></h3>
+          <span class="ch-tag">Adobe Form · PDF Print</span>
+        </div>
+        <div class="chapter-body">
+          <p class="chapter-desc">
+            <span class="en">When your ABAP program calls <code>FP_FUNCTION_MODULE_NAME</code>, <code>FP_JOB_OPEN</code>, the generated Form FM, and <code>FP_JOB_CLOSE</code>, the rendered SAP voucher appears right inside the <strong>Adobe Form</strong> tab — including multi-page output, Debit/Credit totals, <code>SY-UNAME</code> conditional blocks, and <strong>Print / Save PDF</strong>!</span>
+            <span class="ar">لما برنامجك ينادي دوال الـ Adobe Form (<code>FP_JOB_OPEN</code> و <code>FP_JOB_CLOSE</code>)، المستند بيترسم ويظهرلك كامل في تاب <strong>Adobe Form</strong> — بالهيدر والجدول المتكرر والتوتال والشروط المعتمدة على <code>SY-UNAME</code> وكمان زرار <strong>Print / Save PDF</strong>!</span>
+          </p>
+          <div class="shot-frame" data-zoom="assets/guide/11_adobe_form.png">
+            <img src="assets/guide/11_adobe_form.png" alt="Live Adobe Form Output" loading="lazy" />
+            <span class="zoom-hint">🔍 Click to zoom</span>
+          </div>
+          <ul class="callout-list">
+            <li><span class="dot purple">1</span><div><span class="en"><strong>Adobe Form Tab &amp; Page Counter:</strong> Shows how many form pages were rendered in the last run.</span><span class="ar"><strong>تاب Adobe Form وعدد الصفحات:</strong> بيعرضلك كام صفحة فورم اتولدت في آخر تشغيل.</span></div></li>
+            <li><span class="dot green">2</span><div><span class="en"><strong>Rendered SAP Voucher:</strong> Displays real bound values from your ABAP structures &amp; internal tables — try switching <code>SY-UNAME</code> to <code>ISLAM</code> to test conditional footer blocks!</span><span class="ar"><strong>المستند النهائي:</strong> يعرض الداتا الحقيقية اللي بعتها من الـ ABAP، وجرب تغير <code>SY-UNAME</code> لـ <code>ISLAM</code> عشان تشوف الـ Conditional Blocks بتشتغل إزاي!</span></div></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- CHAPTER 12 -->
+      <article class="chapter" id="ch-sfp">
+        <div class="chapter-head">
+          <span class="ch-num">12</span>
+          <h3><span class="en">Mini-SFP Visual Adobe Form Designer</span><span class="ar">مصمم الفورمات (Mini-SFP Adobe Form Designer)</span></h3>
+          <span class="ch-tag">SFP</span>
+        </div>
+        <div class="chapter-body">
+          <p class="chapter-desc">
+            <span class="en">Open the <strong>SFP</strong> tab in the left sidebar (or type <code>SFP</code> in the command bar) to design custom <code>Z*</code> Adobe Forms visually, bind Import Parameters &amp; repeating tables, preview live, and copy the ready-to-use 4-FM ABAP driver snippet!</span>
+            <span class="ar">افتح تاب <strong>SFP</strong> على الشمال (أو اكتب <code>SFP</code> فوق) عشان تصمم فورمات <code>Z*</code> بشكل مرئي، تربط الـ Import Parameters وأعمدة الجدول، تشوف Live Preview، وتنسخ كود الـ ABAP الجاهز لتشغيل الفورم بضغطة زرار!</span>
+          </p>
+          <div class="shot-frame" data-zoom="assets/guide/12_sfp_designer.png">
+            <img src="assets/guide/12_sfp_designer.png" alt="Mini-SFP Designer" loading="lazy" />
+            <span class="zoom-hint">🔍 Click to zoom</span>
+          </div>
+          <ul class="callout-list">
+            <li><span class="dot purple">1</span><div><span class="en"><strong>SFP Forms List:</strong> Create new custom forms (<code>+ New Form</code>) or edit existing ones like <code>ZIST_AF_PO_VOUCHER</code>.</span><span class="ar"><strong>قايمة الفورمات:</strong> اعمل فورم جديدة من <code>+ New Form</code> أو عدّل على الفورمات الجاهزة.</span></div></li>
+            <li><span class="dot blue">2</span><div><span class="en"><strong>3 Designer Tabs:</strong> Configure <em>Interface &amp; Context</em> (plus auto-generated ABAP 4-FM snippet), edit fields/columns in <em>Visual Layout Builder</em>, and check <em>Live Preview</em>.</span><span class="ar"><strong>3 تابات للتصميم:</strong> <em>Interface &amp; Context</em> (وفيها كود الـ ABAP الجاهز)، <em>Visual Layout Builder</em> لتصميم الشكل والأعمدة، و <em>Live Preview</em> للمعاينة.</span></div></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- CHAPTER 13 -->
+      <article class="chapter" id="ch-pattern">
+        <div class="chapter-head">
+          <span class="ch-num">13</span>
+          <h3><span class="en">SAP Pattern Generator (<kbd>Ctrl+F6</kbd>) &amp; 4 Instant Themes</span><span class="ar">زرار الـ Pattern (<kbd>Ctrl+F6</kbd>) والثيمات الغامقة والفاتحة</span></h3>
+          <span class="ch-tag">Ctrl+F6 · 4 Themes</span>
+        </div>
+        <div class="chapter-body">
+          <p class="chapter-desc">
+            <span class="en">Just like SAP SE38's famous <strong>Pattern</strong> button! Press <kbd>Ctrl+F6</kbd> (or click <strong>⚡ Pattern</strong> above the editor) to insert clean ABAP boilerplates for <code>REUSE_ALV_GRID_DISPLAY</code>, <code>CL_SALV_TABLE</code>, <code>CL_GUI_ALV_GRID</code>, <code>FP_JOB_OPEN</code>, and your own <code>ZCL_*</code> global class methods — in any of the 4 built-in themes!</span>
+            <span class="ar">زي زرار <strong>Pattern</strong> المشهور في SAP SE38 بالظبط! اضغط <kbd>Ctrl+F6</kbd> (أو زرار <strong>⚡ Pattern</strong> فوق المحرر) عشان ينزلك الكود الجاهز لـ <code>REUSE_ALV_GRID_DISPLAY</code> و <code>CL_SALV_TABLE</code> و <code>CL_GUI_ALV_GRID</code> و <code>FP_JOB_OPEN</code> وميثودز الكلاسات بتاعتك في ضغطة واحدة!</span>
+          </p>
+          <div class="shot-frame" data-zoom="assets/guide/13_pattern_dark.png">
+            <img src="assets/guide/13_pattern_dark.png" alt="SAP Pattern Dialog and Dark Theme" loading="lazy" />
+            <span class="zoom-hint">🔍 Click to zoom</span>
+          </div>
+          <ul class="callout-list">
+            <li><span class="dot purple">1</span><div><span class="en"><strong>4 Instant Themes:</strong> Switch anytime between <em>SAP Quartz Light</em>, <em>SAP Horizon Dark</em>, <em>VS Code Dark+</em>, and <em>SAP Blue Crystal</em>.</span><span class="ar"><strong>4 ثيمات جاهزة:</strong> بدّل براحتك بين <em>SAP Quartz Light</em> و <em>SAP Horizon Dark</em> و <em>VS Code Dark+</em> و <em>SAP Blue Crystal</em>.</span></div></li>
+            <li><span class="dot cyan">2</span><div><span class="en"><strong>Pattern Modal (<kbd>Ctrl+F6</kbd>):</strong> Pick any Function Module, ABAP Objects method, or Exam Boilerplate, preview/edit the snippet, and click <strong>Insert at Cursor</strong>.</span><span class="ar"><strong>نافذة الـ Pattern (<kbd>Ctrl+F6</kbd>):</strong> اختار الـ Function Module أو الـ Class Method، عدّل فيه لو حابب، واضغط <strong>Insert at Cursor</strong>.</span></div></li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== SHORTCUTS & T-CODES CHEAT SHEET ==================== -->
+    <section id="shortcuts">
+      <div class="section-head">
+        <div class="section-eyebrow"><span class="en">Muscle Memory for the Exam</span><span class="ar">اختصارات السرعة زي SAP GUI بالظبط</span></div>
+        <h2><span class="en">SAP Keyboard Shortcuts &amp; Command Field T-Codes</span><span class="ar">جدول الاختصارات وأوامر الـ T-Codes</span></h2>
+        <p><span class="en">All essential SAP SE38 / SE80 / Debugger shortcuts work natively inside the sandbox.</span><span class="ar">كل اختصارات SAP SE38 والـ Debugger المهمة شغالة جوّه البرنامج.</span></p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th style="width:210px"><span class="en">Shortcut / Command</span><span class="ar">الاختصار / الأمر</span></th>
+              <th><span class="en">Action</span><span class="ar">الوظيفة</span></th>
+              <th style="width:170px"><span class="en">Where</span><span class="ar">المكان</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><kbd>F8</kbd></td><td><span class="en">Execute Report / Selection Screen / Continue Debugger / Test SE24 Class</span><span class="ar">تشغيل البرنامج / شاشة الإدخال / تكملة الديباجر / اختبار كلاس SE24</span></td><td>Global</td></tr>
+            <tr><td><kbd>Ctrl+F2</kbd></td><td><span class="en">Syntax &amp; Type Check (with SAP WHY / FIX diagnostics)</span><span class="ar">فحص الكود والأخطاء (مع شرح WHY / FIX)</span></td><td>SE38</td></tr>
+            <tr><td><kbd>Ctrl+F3</kbd></td><td><span class="en"><strong>Activate</strong> (Save + Full Syntax/Type Check + Catalog Refresh)</span><span class="ar"><strong>Activate</strong> (حفظ + فحص كامل للكود في ضغطة واحدة)</span></td><td>SE38 / SE24 / SFP</td></tr>
+            <tr><td><kbd>Shift+F1</kbd></td><td><span class="en">Pretty Printer (Formats &amp; uppercases ABAP keywords with Undo support)</span><span class="ar">Pretty Printer لتنسيق الكود وترتيب المسافات (بيدعم Ctrl+Z)</span></td><td>SE38</td></tr>
+            <tr><td><kbd>Ctrl+F6</kbd></td><td><span class="en">Open SAP Pattern Dialog (CALL FUNCTION / SALV / GUI ALV / Forms)</span><span class="ar">فتح نافذة Pattern لإدراج الأكواد الجاهزة</span></td><td>SE38</td></tr>
+            <tr><td><kbd>Ctrl+F8</kbd> or <code>/h</code></td><td><span class="en">Start Live Stepping ABAP Debugger</span><span class="ar">تشغيل الـ Debugger خطوة بخطوة</span></td><td>SE38 / Command</td></tr>
+            <tr><td><kbd>F5</kbd> / <kbd>F6</kbd> / <kbd>F7</kbd> / <kbd>Shift+F4</kbd></td><td><span class="en">Step Into · Step Over · Step Out (Return) · Add Watchpoint</span><span class="ar">دخول (F5) · خطوة (F6) · خروج (F7) · إضافة Watchpoint</span></td><td>Debugger</td></tr>
+            <tr><td><kbd>Ctrl+Shift+U</kbd></td><td><span class="en">Run ABAP Unit Tests (<code>FOR TESTING</code> classes)</span><span class="ar">تشغيل اختبارات الـ ABAP Unit</span></td><td>SE38</td></tr>
+            <tr><td><kbd>Ctrl+S</kbd></td><td><span class="en">Save active Program / SE24 Class / SFP Form</span><span class="ar">حفظ الملف الحالي</span></td><td>Global</td></tr>
+            <tr><td><kbd>F3</kbd></td><td><span class="en">SAP Back (close ALV popup, return from drilldown, exit SE24/SE16N/SFP)</span><span class="ar">رجوع (قفل Popup الـ ALV أو الرجوع للـ Editor)</span></td><td>Global</td></tr>
+            <tr><td><kbd>Ctrl+D</kbd> / <kbd>Ctrl+Shift+L</kbd></td><td><span class="en">Duplicate Line/Block (SE38) · Delete Line(s)</span><span class="ar">تكرار السطر (Ctrl+D) · مسح السطر (Ctrl+Shift+L)</span></td><td>Editor</td></tr>
+            <tr><td><kbd>Ctrl+,</kbd> / <kbd>Ctrl+.</kbd> / <kbd>Ctrl+/</kbd></td><td><span class="en">Comment (<code>*</code>) · Uncomment (<code>*</code>) · Toggle Inline Comment (<code>"</code>)</span><span class="ar">كومنت <code>*</code> · فك الكومنت · كومنت <code>"</code></span></td><td>Editor</td></tr>
+            <tr><td><kbd>Ctrl+U</kbd> / <kbd>Ctrl+L</kbd> / <kbd>Ctrl+M</kbd></td><td><span class="en">UPPERCASE · lowercase · Jump to Matching Block (<code>IF</code>↔<code>ENDIF</code>, <code>LOOP</code>↔<code>ENDLOOP</code>)</span><span class="ar">تحويل كابيتال/سمول · القفز لبداية/نهاية الـ Block</span></td><td>Editor</td></tr>
+            <tr><td><kbd>Ctrl+Y</kbd> / <kbd>Alt+Drag</kbd> / <kbd>Alt+V</kbd></td><td><span class="en">SAP Crosshair Block Copy (Tables/UI) · Column Select · Vertical Column Paste</span><span class="ar">تحديد بلوك من الجداول (Ctrl+Y) · تحديد ولصق عمودي في الكود</span></td><td>UI &amp; Editor</td></tr>
+            <tr><td><kbd>Ctrl+B</kbd> / <kbd>Ctrl+J</kbd></td><td><span class="en">Toggle Left Sidebar · Toggle Bottom Output Panel (great for split-screen!)</span><span class="ar">إخفاء/إظهار القايمة الشمال · إخفاء/إظهار شاشة النتائج تحت</span></td><td>Layout</td></tr>
+            <tr><td><code>/nSE24</code> · <code>/oSE16N</code> · <code>/oSFP</code></td><td><span class="en"><code>/n</code> opens transaction in current window · <code>/o</code> opens a synced 2nd window side-by-side!</span><span class="ar"><code>/n</code> يفتح الشاشة هنا · <code>/o</code> يفتح نافذة جديدة تحطها جنب الشاشة الأولى (Split Screen)!</span></td><td>Command Field</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== HONEST SCOPE & LIMITATIONS ==================== -->
+    <section id="scope">
+      <div class="section-head">
+        <div class="section-eyebrow"><span class="en">Know Before You Practice</span><span class="ar">مهم تعرفه قبل ما تبدأ</span></div>
+        <h2><span class="en">What This Offline Sandbox Supports (and What It Doesn't)</span><span class="ar">إيه اللي شغال في الـ Sandbox وإيه اللي محتاج سيرفر حقيقي</span></h2>
+        <p><span class="en">Designed to keep you coding fast when the training server is offline — not to replace a full production SAP system.</span><span class="ar">مصمم عشان ما تعطلش وتتمرن بإيدك لما السيرفر يقع — مش بديل كامل لسيرفر SAP الإنتاجي.</span></p>
+      </div>
+
+      <div class="scope-grid">
+        <div class="scope-card yes">
+          <h3>✅ <span class="en">Works Great Offline</span><span class="ar">شغال ممتاز أوفلاين</span></h3>
+          <ul>
+            <li><span class="en">Modern ABAP 7.40+ syntax: <code>DATA(...)</code>, <code>VALUE #</code>, <code>REDUCE #</code>, <code>FOR</code>, <code>COND #</code>, <code>SWITCH #</code>, <code>CORRESPONDING #</code>, <code>FILTER #</code>, <code>GROUP BY</code>, String Templates</span><span class="ar">كتابة كود ABAP 7.40+ الحديث بالكامل (<code>VALUE #</code>، <code>REDUCE #</code>، <code>FOR</code>، <code>COND</code>، <code>SWITCH</code>، <code>GROUP BY</code>، String Templates)</span></li>
+            <li><span class="en">Local &amp; Global OOP (SE24): Classes, Interfaces, Inheritance, Abstract, Friends, Events (<code>RAISE EVENT</code> / <code>SET HANDLER</code>), Custom Exceptions</span><span class="ar">كل الـ Local &amp; Global OOP في SE24 (كلاسات، Interfaces، وراثة، Friends، Events، Exceptions)</span></li>
+            <li><span class="en">Open SQL (<code>SELECT</code>, <code>INNER/LEFT JOIN</code>, <code>FOR ALL ENTRIES</code>, <code>INSERT/UPDATE/MODIFY/DELETE</code>) on seeded SQLite tables + custom <code>Z*</code> tables</span><span class="ar">استعلامات Open SQL على الجداول المتعبية + جداول <code>Z*</code> المخصصة</span></li>
+            <li><span class="en"><code>CL_SALV_TABLE</code>, <code>CL_GUI_ALV_GRID</code>, <code>REUSE_ALV_GRID_DISPLAY</code>, Zebra, Colors, Field Catalog, Filter, Multi-Row Select, Double-Click, Docking &amp; Popup ALVs</span><span class="ar">جداول ALV التفاعلية بكل أنواعها مع الألوان والفلترة والـ Multi-Select والـ Double-Click</span></li>
+            <li><span class="en">Live Stepping Debugger, ABAP Unit, ST22/ST05 N+1 SQL Tracer, Mini-SFP Forms &amp; Built-in Exam FSD Drills</span><span class="ar">الـ Debugger خطوة بخطوة، ABAP Unit، متتبع الـ SQL، فورمات Mini-SFP وتمارين الـ FSD الجاهزة</span></li>
+          </ul>
+        </div>
+
+        <div class="scope-card no">
+          <h3>ℹ <span class="en">Current Sandbox Boundaries (Temporary Practice Tool)</span><span class="ar">حدود الـ Sandbox الحالية (أداة تدريب مؤقتة)</span></h3>
+          <ul>
+            <li><span class="en"><strong>Not a Live Server:</strong> Runs locally on your PC via Node.js — GitHub Pages hosts this visual guide &amp; download link, while the IDE runs at <code>http://localhost:3456</code>.</span><span class="ar"><strong>مش سيرفر لايف على النت:</strong> صفحة GitHub Pages دي للدليل والتحميل، والـ IDE نفسه بيشتغل على جهازك محلياً على <code>http://localhost:3456</code>.</span></li>
+            <li><span class="en"><strong>No SAP Basis / Enterprise Integrations:</strong> No RFC/BAPI/IDoc/OData/Fiori Gateway, SmartForms runtime, classic Dynpro Screen Painter (<code>SE51</code>), or Transport Requests (<code>SE09</code>).</span><span class="ar"><strong>مفيش تكاملات سيرفر كاملة:</strong> مفيش RFC/BAPI/IDoc/OData/Fiori أو Screen Painter (<code>SE51</code>) أو Transport Requests.</span></li>
+            <li><span class="en"><strong>Training Dataset Only:</strong> Contains pre-seeded training tables (MM, FI, Flight model) + any custom <code>Z*</code> tables you create in SE16N — not all 100,000+ SAP standard DDIC tables.</span><span class="ar"><strong>جداول التدريب الأساسية بس:</strong> فيه الجداول الأساسية المتعبية (MM و FI و Flight) + أي جداول <code>Z*</code> تعملها، مش كل جداول SAP القياسية.</span></li>
+            <li><span class="en"><strong>Always verify final submissions on the real SAP server</strong> whenever it is back online!</span><span class="ar"><strong>دايماً راجع الكود النهائي على سيرفر SAP الحقيقي</strong> أول ما يرجع يشتغل!</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FULL-SCREEN LIGHTBOX ==================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="Zoomed Screenshot">
+    <button class="lightbox-close" id="lightbox-close">✕ Close (Esc)</button>
+    <img id="lightbox-img" src="" alt="Zoomed screenshot" />
+  </div>
+
+  <footer>
+    <div>
+      <strong>SAP ABAP Offline Local Sandbox IDE</strong> — Built by <a href="https://github.com/OmarKsbaa" target="_blank" rel="noopener">Omar Mostafa Kasba</a> ·
+      <a href="https://github.com/OmarKsbaa/sap-abap-local-sandbox" target="_blank" rel="noopener">GitHub Repository</a> ·
+      <a href="https://github.com/OmarKsbaa/sap-abap-local-sandbox/archive/refs/heads/main.zip">Download ZIP</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const html = document.documentElement;
+      const langBtn = document.getElementById("lang-toggle");
+      function setLang(lang) {
+        html.lang = lang;
+        html.dir = lang === "ar" ? "rtl" : "ltr";
+        langBtn.textContent = lang === "ar" ? "🌐 English" : "🌐 العربية";
+        try { localStorage.setItem("abap_guide_lang", lang); } catch {}
+      }
+      langBtn.addEventListener("click", () => setLang(html.lang === "en" ? "ar" : "en"));
+      try {
+        const saved = localStorage.getItem("abap_guide_lang");
+        if (saved === "ar" || saved === "en") setLang(saved);
+      } catch {}
+
+      // Lightbox zoom
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lightbox-img");
+      const closeLb = () => lb.classList.remove("open");
+      document.querySelectorAll(".shot-frame").forEach((el) => {
+        el.addEventListener("click", () => {
+          lbImg.src = el.dataset.zoom;
+          lb.classList.add("open");
+        });
+      });
+      lb.addEventListener("click", closeLb);
+      document.getElementById("lightbox-close").addEventListener("click", closeLb);
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLb(); });
+    })();
+  </script>
+</body>
+</html>

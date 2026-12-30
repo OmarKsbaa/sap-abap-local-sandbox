@@ -1,0 +1,36 @@
+{
+  "name": "ZIST_AF_PO_VOUCHER",
+  "interfaceName": "ZIST_IF_PO_VOUCHER",
+  "title": "Purchase Order Voucher",
+  "subtitle": "Materials Management — Procurement Copy",
+  "showLogo": true,
+  "logoText": "SAP MM",
+  "importParams": [
+    { "name": "IS_HEAD", "type": "ZIST_S_PO_HEAD" },
+    { "name": "IT_LINES", "type": "ZIST_TT_PO_ITEM" },
+    { "name": "IV_UNAME", "type": "SYUNAME" }
+  ],
+  "headerFields": [
+    { "label": "PO Number", "template": "{IS_HEAD-EBELN}" },
+    { "label": "Vendor", "template": "{IS_HEAD-LIFNR}" },
+    { "label": "Document Date", "template": "{IS_HEAD-BEDAT}" },
+    { "label": "Currency", "template": "{IS_HEAD-WAERS}" }
+  ],
+  "tableBinding": "IT_LINES",
+  "repeatHeaderOnNewPage": true,
+  "tableColumns": [
+    { "field": "EBELP", "label": "Item", "align": "right" },
+    { "field": "MATNR", "label": "Material", "align": "left" },
+    { "field": "TXZ01", "label": "Short Text", "align": "left" },
+    { "field": "MENGE", "label": "Qty", "align": "right" },
+    { "field": "NETPR", "label": "Net Price", "align": "right", "isAmount": true },
+    { "field": "NETWR", "label": "Net Value", "align": "right", "isAmount": true }
+  ],
+  "totalsFields": [
+    { "label": "Total Order Value", "field": "IS_HEAD-TOTAL" }
+  ],
+  "conditionalBlocks": [],
+  "footerLeft": "Buyer Signature: ______________________",
+  "footerRight": "Authorized By: ______________________",
+  "showPageNumbers": true
+}

@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Local runtime state & personal scratch programs
+data/sandbox_zdata.json
+workspace/programs/zo_testing*.prog.abap
+workspace/forms/zist_af_my_form2.form.json
+
+# OS / Editor / Temp artifacts
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+.vscode/
+.idea/
